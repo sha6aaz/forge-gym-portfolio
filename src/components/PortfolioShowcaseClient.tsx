@@ -19,10 +19,12 @@ import {
   LayoutGrid,
   MessageSquare,
   MinusCircle,
+  Monitor,
   Pause,
   Play,
-  Sparkles,
+  SlidersHorizontal,
   Smartphone,
+  TrendingUp,
   Zap,
 } from "lucide-react";
 import {
@@ -414,9 +416,13 @@ const THEME_STYLES: Record<
 
 export function ThemeSwitcherStage() {
   const [selectedSlug, setSelectedSlug] = useState(GYM_SITES[0].slug);
+  const [deviceView, setDeviceView] = useState<"mobile" | "desktop">("mobile");
   const site =
     GYM_SITES.find((item) => item.slug === selectedSlug) ?? GYM_SITES[0];
   const style = THEME_STYLES[site.themeKey];
+  const isLight = site.themeKey === "apex";
+  const isIron = site.themeKey === "iron";
+  const isDesktop = deviceView === "desktop";
 
   return (
     <section
@@ -424,28 +430,29 @@ export function ThemeSwitcherStage() {
       className="relative border-b border-[#26262B] bg-[#0B0B0E] scroll-mt-14 sm:scroll-mt-16"
     >
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-4 sm:px-6 sm:pt-20 lg:px-8">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#F59E0B]">
-              Interactive Stage
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F59E0B]">
+              Studio Inspector
             </p>
-            <h2 className="mt-1.5 text-3xl font-bold tracking-tight text-[#F2F1EC] sm:text-4xl">
-              Tap the vibe. Watch the whole site shift.
+            <h2 className="mt-1.5 text-3xl font-bold tracking-[-0.03em] text-[#F2F1EC] sm:text-4xl">
+              Tap the vibe. Inspect the system live.
             </h2>
           </div>
           <p className="max-w-sm text-sm text-[#B5B9C3]">
-            One thumb tap changes the palette, corners, mood, and phone preview.
+            Toggle between Mobile 390px and Desktop Browser to inspect real
+            design tokens, framing, and mood.
           </p>
         </div>
       </div>
 
-      {/* Sticky horizontal pill switcher */}
+      {/* Sticky horizontal pill switcher + live viewport toggle */}
       <div className="sticky top-14 z-30 border-y border-[#22222A] bg-[#09090B]/92 backdrop-blur-md sm:top-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div
             role="tablist"
             aria-label="Gym style switcher"
-            className="no-scrollbar flex items-center gap-2 overflow-x-auto py-3"
+            className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto py-3"
           >
             {GYM_SITES.map((item) => {
               const active = item.slug === site.slug;
@@ -471,10 +478,44 @@ export function ThemeSwitcherStage() {
               );
             })}
           </div>
+
+          {/* Desktop sticky viewport toggle */}
+          <div
+            role="group"
+            aria-label="Preview viewport frame"
+            className="hidden shrink-0 items-center rounded-full border border-[#2C2C36] bg-[#131318] p-1 md:inline-flex"
+          >
+            <button
+              type="button"
+              onClick={() => setDeviceView("mobile")}
+              aria-pressed={!isDesktop}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors ${
+                !isDesktop
+                  ? "bg-[#F2F1EC] text-[#09090B]"
+                  : "text-[#B5B9C3] hover:text-[#F2F1EC]"
+              }`}
+            >
+              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>390px</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDeviceView("desktop")}
+              aria-pressed={isDesktop}
+              className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 font-mono text-[11px] font-semibold transition-colors ${
+                isDesktop
+                  ? "bg-[#F2F1EC] text-[#09090B]"
+                  : "text-[#B5B9C3] hover:text-[#F2F1EC]"
+              }`}
+            >
+              <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Desktop</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Live transformed stage card */}
+      {/* Live transformed Studio Inspector card */}
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div
           key={site.slug}
@@ -507,8 +548,8 @@ export function ThemeSwitcherStage() {
           )}
 
           <div className="grid grid-cols-1 gap-8 p-5 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
-            {/* Left content column */}
-            <div className="min-w-0 lg:col-span-7">
+            {/* Left content & Design Token Swatches column */}
+            <div className="min-w-0 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
                   className={`font-mono text-xs font-semibold uppercase tracking-widest ${style.eyebrow}`}
@@ -517,7 +558,7 @@ export function ThemeSwitcherStage() {
                 </span>
                 <span
                   className={`border px-2.5 py-0.5 font-mono text-[11px] ${style.metaBg} ${style.metaBorder} ${style.metaText} ${
-                    site.themeKey === "iron" ? "rounded-none" : "rounded-full"
+                    isIron ? "rounded-none" : "rounded-full"
                   }`}
                 >
                   {site.city}
@@ -525,51 +566,146 @@ export function ThemeSwitcherStage() {
               </div>
 
               <h3
-                className={`mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl ${style.heading}`}
+                className={`mt-3 text-3xl font-bold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.05] ${style.heading}`}
               >
                 {site.name}
               </h3>
-              <p className={`mt-1 text-sm font-medium ${style.eyebrow}`}>
+              <p className={`mt-1.5 text-sm font-medium ${style.eyebrow}`}>
                 {site.focus}
               </p>
               <p
-                className={`mt-4 max-w-xl text-sm leading-relaxed sm:text-base ${style.body}`}
+                className={`mt-3 max-w-xl text-sm leading-relaxed sm:text-base ${style.body}`}
               >
                 {site.summary}
               </p>
 
-              {/* Key feature bullets */}
-              <ul className="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                {site.highlights.map((feature) => (
-                  <li
-                    key={feature}
-                    className={`flex items-center gap-2.5 border px-3 py-2.5 text-xs font-medium ${style.metaBg} ${style.metaBorder} ${style.metaText} ${
-                      site.themeKey === "iron" ? "rounded-none" : "rounded-xl"
-                    }`}
+              {/* Real Design Token Inspector Swatches */}
+              <div
+                className={`mt-6 border p-3.5 sm:p-4 ${style.metaBg} ${style.metaBorder} ${
+                  isIron ? "rounded-none" : "rounded-xl"
+                }`}
+              >
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] ${style.eyebrow}`}
                   >
-                    <span
-                      className={`h-2 w-2 shrink-0 ${style.bulletDot}`}
+                    <SlidersHorizontal
+                      className="h-3 w-3"
                       aria-hidden="true"
                     />
-                    <span className="truncate">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Thermal pills for Stillness */}
-              {site.themeKey === "stillness" && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C68B59]/50 bg-[#1B1410] px-3 py-1 font-mono text-[11px] font-medium text-[#E5B88E]">
-                    90°C Dry Sauna
+                    <span>Design Tokens</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2DD4BF]/50 bg-[#0A1F1F] px-3 py-1 font-mono text-[11px] font-medium text-[#5EEAD4]">
-                    4°C Cold Plunge
+                  <span className={`font-mono text-[10px] ${style.body}`}>
+                    {site.tokens.mood}
                   </span>
                 </div>
-              )}
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div
+                    className={`border px-2.5 py-2 ${style.metaBorder} ${
+                      isIron ? "rounded-none" : "rounded-lg"
+                    }`}
+                    style={{
+                      backgroundColor: isLight ? "#F4F1EA" : "#09090B",
+                    }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`h-4 w-4 shrink-0 border ${
+                          isLight ? "border-[#171411]/30" : "border-white/25"
+                        }`}
+                        style={{
+                          backgroundColor: site.tokens.bgHex,
+                          borderRadius: isIron ? "0px" : "9999px",
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`font-mono text-[9px] uppercase ${style.body}`}
+                      >
+                        BG
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1 font-mono text-[11px] font-semibold ${style.metaText}`}
+                    >
+                      {site.tokens.bgHex}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`border px-2.5 py-2 ${style.metaBorder} ${
+                      isIron ? "rounded-none" : "rounded-lg"
+                    }`}
+                    style={{
+                      backgroundColor: isLight ? "#F4F1EA" : "#09090B",
+                    }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-4 w-4 shrink-0 border border-black/15"
+                        style={{
+                          backgroundColor: site.tokens.accentHex,
+                          borderRadius: isIron ? "0px" : "9999px",
+                        }}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`font-mono text-[9px] uppercase ${style.body}`}
+                      >
+                        Accent
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-1 font-mono text-[11px] font-semibold ${style.metaText}`}
+                    >
+                      {site.tokens.accentHex}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`border px-2.5 py-2 ${style.metaBorder} ${
+                      isIron ? "rounded-none" : "rounded-lg"
+                    }`}
+                    style={{
+                      backgroundColor: isLight ? "#F4F1EA" : "#09090B",
+                    }}
+                  >
+                    <span
+                      className={`font-mono text-[9px] uppercase ${style.body}`}
+                    >
+                      Radius
+                    </span>
+                    <p
+                      className={`mt-1 truncate font-mono text-[11px] font-semibold ${style.metaText}`}
+                    >
+                      {site.tokens.radiusLabel}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`border px-2.5 py-2 ${style.metaBorder} ${
+                      isIron ? "rounded-none" : "rounded-lg"
+                    }`}
+                    style={{
+                      backgroundColor: isLight ? "#F4F1EA" : "#09090B",
+                    }}
+                  >
+                    <span
+                      className={`font-mono text-[9px] uppercase ${style.body}`}
+                    >
+                      Mood
+                    </span>
+                    <p
+                      className={`mt-1 truncate font-mono text-[11px] font-semibold ${style.metaText}`}
+                    >
+                      {site.tokens.mood}
+                    </p>
+                  </div>
+                </div>
+              </div>
 
               {/* Price + CTA row */}
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                 <Link
                   href={`/sites/${site.slug}`}
                   className={`inline-flex min-h-[52px] items-center justify-center gap-2.5 px-7 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E05A2B] ${style.cta}`}
@@ -590,78 +726,243 @@ export function ThemeSwitcherStage() {
               </div>
             </div>
 
-            {/* Right mini phone-frame preview */}
-            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            {/* Right interactive frame preview column */}
+            <div className="flex flex-col items-center lg:col-span-6 lg:items-end">
+              {/* Frame Switcher Control (always visible on mobile & inside inspector) */}
               <div
-                className={`relative w-full max-w-[270px] overflow-hidden p-2 shadow-2xl ${style.phoneFrame}`}
+                role="tablist"
+                aria-label="Switch between mobile and desktop preview"
+                className={`mb-4 inline-flex w-full max-w-[300px] border p-1 md:max-w-[290px] ${style.metaBg} ${style.metaBorder} ${
+                  isIron ? "rounded-none" : "rounded-full"
+                }`}
               >
-                {/* Fake phone notch */}
-                <div
-                  className="mx-auto mb-2 flex h-4 w-20 items-center justify-center rounded-full bg-black/50"
-                  aria-hidden="true"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
-                </div>
-
-                {/* Inner phone screen */}
-                <div
-                  className={`overflow-hidden ${
-                    site.themeKey === "iron" ? "rounded-none" : "rounded-[18px]"
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={!isDesktop}
+                  onClick={() => setDeviceView("mobile")}
+                  className={`flex min-h-[38px] flex-1 items-center justify-center gap-1.5 px-3 font-mono text-[11px] font-semibold transition-all ${
+                    isIron ? "rounded-none" : "rounded-full"
+                  } ${
+                    !isDesktop
+                      ? style.phoneBar
+                      : `${style.body} hover:opacity-100`
                   }`}
-                  style={{
-                    backgroundColor:
-                      site.themeKey === "apex" ? "#FAF8F4" : "#0A0A0C",
-                  }}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden">
-                    <img
-                      src={site.image}
-                      alt={site.imageAlt}
-                      className={`h-full w-full object-cover ${site.imagePosition}`}
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={`absolute left-2.5 top-2.5 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${style.phoneBar} ${
-                        site.themeKey === "iron"
-                          ? "rounded-none"
-                          : "rounded-full"
-                      }`}
-                    >
-                      {site.previewBadge}
-                    </span>
+                  <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Mobile 390px</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isDesktop}
+                  onClick={() => setDeviceView("desktop")}
+                  className={`flex min-h-[38px] flex-1 items-center justify-center gap-1.5 px-3 font-mono text-[11px] font-semibold transition-all ${
+                    isIron ? "rounded-none" : "rounded-full"
+                  } ${
+                    isDesktop
+                      ? style.phoneBar
+                      : `${style.body} hover:opacity-100`
+                  }`}
+                >
+                  <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Desktop</span>
+                </button>
+              </div>
+
+              {!isDesktop ? (
+                /* Mobile 390px Phone Shell */
+                <div
+                  key={`${site.slug}-mobile`}
+                  className={`card-swap-enter relative w-full max-w-[274px] overflow-hidden p-2 shadow-2xl ${style.phoneFrame}`}
+                >
+                  {/* Phone notch */}
+                  <div
+                    className="mx-auto mb-2 flex h-4 w-20 items-center justify-center rounded-full bg-black/50"
+                    aria-hidden="true"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
                   </div>
 
-                  <div className="p-3.5">
-                    <p
-                      className={`text-sm font-bold leading-snug ${style.heading}`}
-                    >
-                      {site.previewHeadline}
-                    </p>
-                    <p className={`mt-1 text-[11px] ${style.body}`}>
-                      {site.city} · {site.startingPrice}
-                    </p>
+                  {/* Inner phone screen */}
+                  <div
+                    className={`overflow-hidden ${
+                      isIron ? "rounded-none" : "rounded-[18px]"
+                    }`}
+                    style={{
+                      backgroundColor: isLight ? "#FAF8F4" : "#0A0A0C",
+                    }}
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden">
+                      <img
+                        src={site.image}
+                        alt={site.imageAlt}
+                        className={`h-full w-full object-cover ${site.imagePosition}`}
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`absolute left-2.5 top-2.5 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider ${style.phoneBar} ${
+                          isIron ? "rounded-none" : "rounded-full"
+                        }`}
+                      >
+                        {site.previewBadge}
+                      </span>
+                    </div>
 
-                    {site.themeKey === "pulse" && (
-                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
-                        <div className="h-full w-[82%] rounded-full bg-[#EF4444]" />
+                    <div className="p-3.5">
+                      <p
+                        className={`text-sm font-bold leading-snug ${style.heading}`}
+                      >
+                        {site.previewHeadline}
+                      </p>
+                      <p className={`mt-1 text-[11px] ${style.body}`}>
+                        {site.city} · {site.startingPrice}
+                      </p>
+
+                      {site.themeKey === "pulse" && (
+                        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                          <div className="h-full w-[83%] rounded-full bg-[#EF4444]" />
+                        </div>
+                      )}
+
+                      <div
+                        className={`mt-3 flex min-h-[36px] items-center justify-center px-3 text-[11px] font-bold ${style.phoneBar} ${
+                          isIron ? "rounded-none" : "rounded-full"
+                        }`}
+                      >
+                        {site.previewAction}
                       </div>
-                    )}
-
-                    <div
-                      className={`mt-3 flex min-h-[34px] items-center justify-center px-3 text-[11px] font-bold ${style.phoneBar} ${
-                        site.themeKey === "iron"
-                          ? "rounded-none"
-                          : "rounded-full"
-                      }`}
-                    >
-                      {site.previewAction}
                     </div>
                   </div>
                 </div>
-              </div>
+              ) : (
+                /* Wide Desktop Browser Shell */
+                <div
+                  key={`${site.slug}-desktop`}
+                  className={`card-swap-enter w-full overflow-hidden border shadow-2xl ${style.metaBorder} ${
+                    isIron ? "rounded-none" : "rounded-xl"
+                  }`}
+                  style={{
+                    backgroundColor: isLight ? "#FAF8F4" : "#0A0A0C",
+                  }}
+                >
+                  {/* Browser chrome bar */}
+                  <div
+                    className={`flex items-center justify-between gap-2 border-b px-3 py-2 ${style.metaBorder}`}
+                    style={{
+                      backgroundColor: isLight ? "#EAE4D9" : "#121218",
+                    }}
+                  >
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]/80" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]/80" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#2DD4BF]/80" />
+                    </div>
+                    <div
+                      className={`min-w-0 flex-1 truncate px-2.5 py-1 text-center font-mono text-[10px] ${style.body} ${
+                        isIron ? "rounded-none" : "rounded-md"
+                      }`}
+                      style={{
+                        backgroundColor: isLight ? "#F4F1EA" : "#09090D",
+                      }}
+                    >
+                      https://{site.tokens.displayUrl}
+                    </div>
+                    <span
+                      className={`hidden font-mono text-[9px] uppercase sm:inline ${style.eyebrow}`}
+                    >
+                      1440px
+                    </span>
+                  </div>
+
+                  {/* Mock Desktop Site Header */}
+                  <div
+                    className={`flex items-center justify-between border-b px-4 py-2.5 ${style.metaBorder}`}
+                  >
+                    <span
+                      className={`text-xs font-bold tracking-tight ${style.heading}`}
+                    >
+                      {site.name}
+                    </span>
+                    <div
+                      className={`hidden items-center gap-3 font-mono text-[9px] uppercase sm:flex ${style.body}`}
+                    >
+                      <span>Floor</span>
+                      <span>Pricing</span>
+                      <span>Schedule</span>
+                    </div>
+                    <span
+                      className={`px-2.5 py-1 font-mono text-[9px] font-bold ${style.phoneBar} ${
+                        isIron ? "rounded-none" : "rounded-full"
+                      }`}
+                    >
+                      {site.startingPrice}
+                    </span>
+                  </div>
+
+                  {/* Mock Desktop Split Hero */}
+                  <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-12 sm:items-center sm:p-5">
+                    <div className="sm:col-span-6">
+                      <span
+                        className={`inline-block font-mono text-[9px] font-bold uppercase tracking-widest ${style.eyebrow}`}
+                      >
+                        {site.previewBadge}
+                      </span>
+                      <p
+                        className={`mt-1.5 text-lg font-bold leading-tight tracking-tight sm:text-xl ${style.heading}`}
+                      >
+                        {site.previewHeadline}
+                      </p>
+                      <p className={`mt-1.5 text-[11px] leading-relaxed ${style.body}`}>
+                        {site.signatureFeature} · {site.city}
+                      </p>
+                      <div
+                        className={`mt-3.5 inline-flex min-h-[32px] items-center justify-center px-4 text-[10px] font-bold ${style.phoneBar} ${
+                          isIron ? "rounded-none" : "rounded-full"
+                        }`}
+                      >
+                        {site.previewAction}
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-6">
+                      <div
+                        className={`overflow-hidden border ${style.metaBorder} ${
+                          isIron ? "rounded-none" : "rounded-lg"
+                        }`}
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden">
+                          <img
+                            src={site.image}
+                            alt={site.imageAlt}
+                            className={`h-full w-full object-cover ${site.imagePosition}`}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom desktop feature strip */}
+                  <div
+                    className={`grid grid-cols-3 divide-x border-t ${style.metaBorder}`}
+                    style={{
+                      backgroundColor: isLight ? "#EFEAE0" : "#0D0D12",
+                    }}
+                  >
+                    {site.highlights.map((item) => (
+                      <div
+                        key={item}
+                        className={`truncate px-2.5 py-2 text-center font-mono text-[9px] ${style.metaBorder} ${style.metaText}`}
+                      >
+                        {item}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1106,8 +1407,9 @@ export function FeaturesDeck() {
 
 const DOCK_ITEMS = [
   { id: "hero", label: "Hero", icon: Home },
-  { id: "websites", label: "Gyms", icon: LayoutGrid },
-  { id: "why", label: "Why", icon: Sparkles },
+  { id: "vibe", label: "Studio", icon: SlidersHorizontal },
+  { id: "roi", label: "ROI", icon: TrendingUp },
+  { id: "plans", label: "Plans", icon: LayoutGrid },
   { id: "contact", label: "Book", icon: MessageSquare },
 ];
 
@@ -1143,10 +1445,10 @@ export function MobileBottomDock() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] md:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+12px)] md:hidden"
       aria-label="Quick navigation"
     >
-      <nav className="pointer-events-auto flex w-full max-w-[332px] items-center justify-between gap-1 rounded-full border border-[#32323D] bg-[#101015]/92 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-lg">
+      <nav className="pointer-events-auto flex w-full max-w-[356px] items-center justify-between gap-1 rounded-full border border-[#32323D] bg-[#101015]/92 p-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-lg">
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = activeId === item.id;
@@ -1155,7 +1457,7 @@ export function MobileBottomDock() {
               key={item.id}
               href={`#${item.id}`}
               aria-current={active ? "location" : undefined}
-              className={`flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-2 text-[10px] font-semibold transition-all ${
+              className={`flex min-h-[44px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full px-1.5 text-[10px] font-semibold transition-all ${
                 active
                   ? "bg-[#E05A2B] text-[#09090B]"
                   : "text-[#B5B9C3] hover:text-[#F2F1EC]"

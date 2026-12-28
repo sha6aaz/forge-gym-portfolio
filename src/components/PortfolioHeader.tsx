@@ -5,10 +5,11 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { href: "#vibe", label: "Styles" },
+  { href: "#vibe", label: "Studio" },
   { href: "#websites", label: "Gyms" },
-  { href: "#why", label: "Why" },
-  { href: "#included", label: "Included" },
+  { href: "#roi", label: "ROI" },
+  { href: "#plans", label: "Plans" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Book" },
 ];
 

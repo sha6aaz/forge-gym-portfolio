@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, ArrowRight } from "lucide-react";
-import { STYLE_CHIPS } from "@/data/gyms";
+import { PACKAGE_CHIPS, STYLE_CHIPS, type PackageId } from "@/data/gyms";
 
 interface FormState {
   name: string;
@@ -10,6 +10,7 @@ interface FormState {
   phone: string;
   city: string;
   style: string;
+  pkg: PackageId;
   message: string;
 }
 
@@ -19,6 +20,7 @@ const INITIAL_STATE: FormState = {
   phone: "",
   city: "",
   style: "iron",
+  pkg: "flagship",
   message: "",
 };
 
@@ -29,8 +31,28 @@ export function PortfolioContactForm() {
   );
   const [submitted, setSubmitted] = useState(false);
 
+  useEffect(() => {
+    const handlePackageSelect = (event: Event) => {
+      const customEvent = event as CustomEvent<PackageId>;
+      if (
+        customEvent.detail === "starter" ||
+        customEvent.detail === "flagship" ||
+        customEvent.detail === "custom"
+      ) {
+        setForm((prev) => ({ ...prev, pkg: customEvent.detail }));
+        setSubmitted(false);
+      }
+    };
+
+    window.addEventListener("forge:select-package", handlePackageSelect);
+    return () =>
+      window.removeEventListener("forge:select-package", handlePackageSelect);
+  }, []);
+
   const selectedStyle =
     STYLE_CHIPS.find((chip) => chip.id === form.style) ?? STYLE_CHIPS[0];
+  const selectedPackage =
+    PACKAGE_CHIPS.find((chip) => chip.id === form.pkg) ?? PACKAGE_CHIPS[1];
 
   function validate(values: FormState) {
     const next: Partial<Record<keyof FormState, string>> = {};
@@ -94,7 +116,8 @@ export function PortfolioContactForm() {
               <p className="truncate">Name: {form.name}</p>
               <p className="truncate">Phone: {form.phone}</p>
               <p className="truncate">City: {form.city}</p>
-              <p className="flex items-center gap-2 truncate">
+              <p className="truncate">Package: {selectedPackage.label}</p>
+              <p className="flex items-center gap-2 truncate sm:col-span-2">
                 <span
                   className="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: selectedStyle.color }}
@@ -128,7 +151,7 @@ export function PortfolioContactForm() {
       className="rounded-2xl border border-[#26262E] bg-[#121216] p-5 sm:p-8"
     >
       {/* Tappable style-picker chips */}
-      <fieldset className="mb-6">
+      <fieldset className="mb-5">
         <legend className="mb-2.5 font-mono text-[11px] uppercase tracking-widest text-[#B5B9C3]">
           Pick a starting vibe
         </legend>
@@ -153,6 +176,34 @@ export function PortfolioContactForm() {
                   aria-hidden="true"
                 />
                 <span>{chip.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      {/* Optional package scope chips */}
+      <fieldset className="mb-6">
+        <legend className="mb-2.5 font-mono text-[11px] uppercase tracking-widest text-[#B5B9C3]">
+          Package scope{" "}
+          <span className="normal-case text-[#9CA0AA]">(optional)</span>
+        </legend>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {PACKAGE_CHIPS.map((chip) => {
+            const active = form.pkg === chip.id;
+            return (
+              <button
+                key={chip.id}
+                type="button"
+                onClick={() => setForm({ ...form, pkg: chip.id })}
+                aria-pressed={active}
+                className={`flex min-h-[44px] items-center justify-center rounded-xl border px-3 font-mono text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E05A2B] ${
+                  active
+                    ? "border-[#E05A2B] bg-[#E05A2B]/15 text-[#F2F1EC]"
+                    : "border-[#2A2A32] bg-[#0B0B0E] text-[#B5B9C3] hover:border-[#52525E] hover:text-[#F2F1EC]"
+                }`}
+              >
+                {chip.label}
               </button>
             );
           })}
@@ -278,9 +329,12 @@ export function PortfolioContactForm() {
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
         <p className="text-center text-xs text-[#9CA0AA] sm:text-right">
-          Selected:{" "}
           <span className="font-mono text-[#F2F1EC]">
             {selectedStyle.label}
+          </span>{" "}
+          ·{" "}
+          <span className="font-mono text-[#F59E0B]">
+            {selectedPackage.label}
           </span>{" "}
           · Demo form only
         </p>

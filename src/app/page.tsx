@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Flame, Snowflake } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Flame, Snowflake } from "lucide-react";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { PortfolioContactForm } from "@/components/PortfolioContactForm";
 import {
@@ -10,7 +10,13 @@ import {
   Reveal,
   ThemeSwitcherStage,
 } from "@/components/PortfolioShowcaseClient";
-import { GYM_SITES, MARQUEE_ITEMS } from "@/data/gyms";
+import {
+  BuyerFaqAccordion,
+  InvestmentTiers,
+  JanuaryRoiCalculator,
+  LaunchSprintRoadmap,
+} from "@/components/PortfolioStudioSections";
+import { GYM_SITES, MARQUEE_ITEMS, STUDIO_METRICS } from "@/data/gyms";
 
 export default function HomePage() {
   const [iron, pulse, apex, stillness] = GYM_SITES;
@@ -20,50 +26,56 @@ export default function HomePage() {
       <PortfolioHeader />
 
       <main>
-        {/* 1. Mobile-First Punchy Hero */}
+        {/* 1. Mobile-First Flagship Hero */}
         <section
           id="hero"
-          className="hero-atmosphere relative border-b border-[#26262B] bg-[#09090B] scroll-mt-14"
+          className="hero-atmosphere relative overflow-hidden border-b border-[#26262B] bg-[#09090B] scroll-mt-14"
         >
+          {/* Pure CSS/SVG film-grain noise texture (zero external network requests) */}
           <div
-            className="dot-grid pointer-events-none absolute inset-0 opacity-60"
+            className="film-grain pointer-events-none absolute inset-0 opacity-[0.04]"
             aria-hidden="true"
           />
-          <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8 lg:pb-16 lg:pt-14">
-            <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-12">
+          {/* Crisp architectural 1px vertical column hairlines */}
+          <div
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-full max-w-7xl -translate-x-1/2 border-x border-[#F2F1EC]/[0.05] arch-columns"
+            aria-hidden="true"
+          />
+          <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-16">
+            <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-12 lg:gap-14">
               {/* Left copy */}
               <div className="lg:col-span-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#32323D] bg-[#121217]/90 px-3 py-1.5 backdrop-blur-sm">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#32323D] bg-[#121217]/90 px-3.5 py-1.5 backdrop-blur-sm">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="live-dot-ring absolute inline-flex h-full w-full rounded-full bg-[#F59E0B]" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-[#F59E0B]" />
                   </span>
-                  <span className="font-mono text-[11px] font-medium text-[#F2F1EC]">
+                  <span className="font-mono text-[11px] font-medium tracking-wide text-[#F2F1EC]">
                     3 January Build Slots Open
                   </span>
                 </div>
 
-                <h1 className="mt-4 text-[2.15rem] font-bold leading-[1.03] tracking-tight text-[#F2F1EC] sm:text-5xl lg:text-[3.7rem]">
+                <h1 className="mt-5 text-[2.25rem] font-bold leading-[1.01] tracking-[-0.04em] text-[#F2F1EC] sm:text-5xl lg:text-[4rem]">
                   Websites that fill gyms before January ends.
                 </h1>
 
-                <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#B5B9C3] sm:mt-4 sm:text-base">
+                <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[#B5B9C3] sm:mt-5 sm:text-base">
                   Four sharp, phone-first gym concepts with clear pricing, live
                   timetables, and fast trial booking — built to turn clicks into
                   walk-ins.
                 </p>
 
-                <div className="mt-5 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:gap-3">
+                <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
                   <a
                     href="#vibe"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#E05A2B] px-6 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#EB6B3F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E05A2B]"
+                    className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#E05A2B] px-7 text-sm font-bold text-[#09090B] transition-colors hover:bg-[#EB6B3F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E05A2B]"
                   >
-                    <span>Explore 4 Gym Styles</span>
+                    <span>Explore Studio Inspector</span>
                     <ArrowDown className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
                     href="#contact"
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#32323D] bg-[#131319]/90 px-6 text-sm font-semibold text-[#F2F1EC] transition-colors hover:border-[#F2F1EC]/60 hover:bg-[#1A1A22]"
+                    className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-[#32323D] bg-[#131319]/90 px-7 text-sm font-semibold text-[#F2F1EC] transition-colors hover:border-[#F2F1EC]/60 hover:bg-[#1A1A22]"
                   >
                     Book a Build
                   </a>
@@ -112,6 +124,31 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* Studio Metrics Band */}
+        <section
+          aria-label="Studio metrics"
+          className="border-b border-[#26262B] bg-[#0A0A0D]"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <dl className="grid grid-cols-2 divide-x divide-y divide-[#22222A] sm:grid-cols-4 sm:divide-y-0">
+              {STUDIO_METRICS.map((metric) => (
+                <div
+                  key={metric.label}
+                  className="px-3 py-6 sm:px-6 sm:py-8 lg:px-8"
+                >
+                  <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA0AA] sm:text-[11px]">
+                    {metric.label}
+                  </dt>
+                  <dd className="mt-2 font-mono text-3xl font-bold tracking-[-0.04em] text-[#F2F1EC] sm:text-4xl lg:text-[2.75rem]">
+                    {metric.value}
+                  </dd>
+                  <p className="mt-1 text-xs text-[#B5B9C3]">{metric.detail}</p>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* 2. Interactive "Tap the Vibe" Sticky Theme Switcher Stage */}
         <ThemeSwitcherStage />
 
@@ -127,22 +164,39 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
               <Reveal>
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  <div className="lg:col-span-6">
-                    <Link
-                      href={`/sites/${iron.slug}`}
-                      className="group block overflow-hidden border-2 border-[#F59E0B] bg-[#0A0A0A] iron-shadow"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        <img
-                          src={iron.image}
-                          alt={iron.imageAlt}
-                          className={`h-full w-full object-cover ${iron.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
-                        />
-                        <span className="absolute left-0 top-0 bg-[#F59E0B] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A]">
-                          01 · Iron Amber
-                        </span>
+                  <div className="sm:pb-5 lg:col-span-6">
+                    <div className="relative">
+                      <Link
+                        href={`/sites/${iron.slug}`}
+                        className="group block overflow-hidden border-2 border-[#F59E0B] bg-[#0A0A0A] iron-shadow"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden">
+                          <img
+                            src={iron.image}
+                            alt={iron.imageAlt}
+                            className={`h-full w-full object-cover ${iron.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
+                          />
+                          <span className="absolute left-0 top-0 bg-[#F59E0B] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0A0A0A]">
+                            01 · Iron Amber
+                          </span>
+                        </div>
+                      </Link>
+
+                      {/* Floating Brutalist Spec Ticket */}
+                      <div className="mt-3 border-2 border-[#F59E0B] bg-[#0A0A0A] px-3.5 py-2.5 text-[#F5F5F4] shadow-[4px_4px_0_0_rgba(245,158,11,0.45)] sm:absolute sm:-bottom-5 sm:-right-4 sm:z-10 sm:mt-0 sm:min-w-[265px]">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                            {iron.ticket.eyebrow}
+                          </span>
+                          <span className="bg-[#F59E0B] px-1.5 py-0.5 font-mono text-[9px] font-bold text-[#0A0A0A]">
+                            {iron.ticket.badge}
+                          </span>
+                        </div>
+                        <p className="mt-1 font-mono text-xs font-bold tracking-tight text-[#F5F5F4]">
+                          {iron.ticket.headline} · {iron.ticket.meta}
+                        </p>
                       </div>
-                    </Link>
+                    </div>
                   </div>
 
                   <div className="min-w-0 lg:col-span-6">
@@ -204,22 +258,44 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
               <Reveal>
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  <div className="order-1 lg:order-2 lg:col-span-6">
-                    <Link
-                      href={`/sites/${pulse.slug}`}
-                      className="pulse-glow group block overflow-hidden rounded-2xl border border-[#EF4444]/40 bg-[#0B0F18]"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        <img
-                          src={pulse.image}
-                          alt={pulse.imageAlt}
-                          className={`h-full w-full object-cover ${pulse.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
-                        />
-                        <span className="absolute left-3 top-3 rounded-full bg-[#DC2626] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
-                          02 · Pulse Red
-                        </span>
+                  <div className="order-1 sm:pb-5 lg:order-2 lg:col-span-6">
+                    <div className="relative">
+                      <Link
+                        href={`/sites/${pulse.slug}`}
+                        className="pulse-glow group block overflow-hidden rounded-2xl border border-[#EF4444]/40 bg-[#0B0F18]"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden">
+                          <img
+                            src={pulse.image}
+                            alt={pulse.imageAlt}
+                            className={`h-full w-full object-cover ${pulse.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
+                          />
+                          <span className="absolute left-3 top-3 rounded-full bg-[#DC2626] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                            02 · Pulse Red
+                          </span>
+                        </div>
+                      </Link>
+
+                      {/* Floating Dark Crimson Glass Ticket */}
+                      <div className="mt-3 rounded-xl border border-[#EF4444]/50 bg-[#140A0E]/92 px-3.5 py-2.5 text-white shadow-[0_18px_40px_-16px_rgba(220,38,38,0.65)] backdrop-blur-md sm:absolute sm:-bottom-5 sm:-right-4 sm:z-10 sm:mt-0 sm:min-w-[260px]">
+                        <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                          <span className="font-semibold tracking-wider text-[#FCA5A5]">
+                            {pulse.ticket.eyebrow}
+                          </span>
+                          <span className="rounded-full bg-[#DC2626] px-2 py-0.5 text-[9px] font-bold text-white">
+                            {pulse.ticket.meta}
+                          </span>
+                        </div>
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#DC2626] to-[#F87171]"
+                            style={{
+                              width: `${pulse.ticket.progressPercent ?? 83}%`,
+                            }}
+                          />
+                        </div>
                       </div>
-                    </Link>
+                    </div>
                   </div>
 
                   <div className="order-2 min-w-0 lg:order-1 lg:col-span-6">
@@ -295,22 +371,40 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
               <Reveal>
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  <div className="lg:col-span-6">
-                    <Link
-                      href={`/sites/${apex.slug}`}
-                      className="group block overflow-hidden rounded-xl border border-[#A88346]/65 bg-[#EAE4D9] p-2 shadow-[0_22px_50px_-28px_rgba(23,20,17,0.45)] sm:p-2.5"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
-                        <img
-                          src={apex.image}
-                          alt={apex.imageAlt}
-                          className={`h-full w-full object-cover ${apex.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
-                        />
-                        <span className="absolute left-3 top-3 rounded-md bg-[#171411] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F4F1EA]">
-                          03 · Apex Stone
-                        </span>
+                  <div className="sm:pb-5 lg:col-span-6">
+                    <div className="relative">
+                      <Link
+                        href={`/sites/${apex.slug}`}
+                        className="group block overflow-hidden rounded-xl border border-[#A88346]/65 bg-[#EAE4D9] p-2 shadow-[0_22px_50px_-28px_rgba(23,20,17,0.45)] sm:p-2.5"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
+                          <img
+                            src={apex.image}
+                            alt={apex.imageAlt}
+                            className={`h-full w-full object-cover ${apex.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
+                          />
+                          <span className="absolute left-3 top-3 rounded-md bg-[#171411] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#F4F1EA]">
+                            03 · Apex Stone
+                          </span>
+                        </div>
+                      </Link>
+
+                      {/* Floating Editorial Cream/Espresso Concierge Confirmation */}
+                      <div className="mt-3 rounded-xl border border-[#A88346]/70 bg-[#FBF9F5] px-3.5 py-2.5 text-[#171411] shadow-[0_18px_38px_-18px_rgba(23,20,17,0.45)] sm:absolute sm:-bottom-5 sm:-right-4 sm:z-10 sm:mt-0 sm:min-w-[265px]">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-[#82622B]">
+                            {apex.ticket.eyebrow}
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#171411] px-2 py-0.5 font-mono text-[9px] font-semibold text-[#F4F1EA]">
+                            <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                            <span>{apex.ticket.badge}</span>
+                          </span>
+                        </div>
+                        <p className="mt-1 text-xs font-bold tracking-tight text-[#171411]">
+                          {apex.ticket.headline} · {apex.ticket.meta}
+                        </p>
                       </div>
-                    </Link>
+                    </div>
                   </div>
 
                   <div className="min-w-0 lg:col-span-6">
@@ -378,22 +472,50 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
               <Reveal>
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  <div className="order-1 lg:order-2 lg:col-span-6">
-                    <Link
-                      href={`/sites/${stillness.slug}`}
-                      className="stillness-glow group block overflow-hidden rounded-2xl border border-[#2DD4BF]/30 bg-[#0D1A1A]"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden">
-                        <img
-                          src={stillness.image}
-                          alt={stillness.imageAlt}
-                          className={`h-full w-full object-cover ${stillness.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
-                        />
-                        <span className="absolute left-3 top-3 rounded-full bg-[#2DD4BF] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#06201E]">
-                          04 · Stillness Teal
+                  <div className="order-1 sm:pb-5 lg:order-2 lg:col-span-6">
+                    <div className="relative">
+                      <Link
+                        href={`/sites/${stillness.slug}`}
+                        className="stillness-glow group block overflow-hidden rounded-2xl border border-[#2DD4BF]/30 bg-[#0D1A1A]"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden">
+                          <img
+                            src={stillness.image}
+                            alt={stillness.imageAlt}
+                            className={`h-full w-full object-cover ${stillness.imagePosition} transition-transform duration-500 group-hover:scale-[1.03]`}
+                          />
+                          <span className="absolute left-3 top-3 rounded-full bg-[#2DD4BF] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#06201E]">
+                            04 · Stillness Teal
+                          </span>
+                        </div>
+                      </Link>
+
+                      {/* Floating Dual-Thermal Circuit Pill Card */}
+                      <div className="mt-3 flex items-center justify-between gap-2.5 rounded-full border border-[#2DD4BF]/45 bg-[#081515]/92 px-4 py-2.5 shadow-[0_18px_38px_-16px_rgba(45,212,191,0.35)] backdrop-blur-md sm:absolute sm:-bottom-5 sm:-right-4 sm:z-10 sm:mt-0 sm:min-w-[265px]">
+                        <div className="flex items-center gap-2 font-mono text-[11px] font-bold">
+                          <span className="inline-flex items-center gap-1 text-[#E8BC93]">
+                            <Flame
+                              className="h-3.5 w-3.5 text-[#C68B59]"
+                              aria-hidden="true"
+                            />
+                            <span>90°C</span>
+                          </span>
+                          <span className="text-[#4F6B68]" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[#5EEAD4]">
+                            <Snowflake
+                              className="h-3.5 w-3.5 text-[#2DD4BF]"
+                              aria-hidden="true"
+                            />
+                            <span>4°C</span>
+                          </span>
+                        </div>
+                        <span className="rounded-full bg-[#2DD4BF] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#06201E]">
+                          {stillness.ticket.meta}
                         </span>
                       </div>
-                    </Link>
+                    </div>
                   </div>
 
                   <div className="order-2 min-w-0 lg:order-1 lg:col-span-6">
@@ -461,7 +583,19 @@ export default function HomePage() {
         {/* 5. Horizontal Swipeable "What You Get" Deck */}
         <FeaturesDeck />
 
-        {/* 7. Contact / Book a Build */}
+        {/* 6. Interactive January Revenue Calculator */}
+        <JanuaryRoiCalculator />
+
+        {/* 7. 7-Day Launch Sprint Roadmap */}
+        <LaunchSprintRoadmap />
+
+        {/* 8. Transparent Investment Packages */}
+        <InvestmentTiers />
+
+        {/* 9. Buyer FAQ Accordion */}
+        <BuyerFaqAccordion />
+
+        {/* 10. Contact / Book a Build */}
         <section
           id="contact"
           className="relative bg-[#0B0B0F] scroll-mt-14 sm:scroll-mt-16"
