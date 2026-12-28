@@ -19,12 +19,13 @@ html {
   scroll-behavior: smooth;
   background-color: #09090b;
   color: #f2f1ec;
+  overflow-x: clip;
 }
 
 body {
   background-color: #09090b;
   color: #f2f1ec;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -32,5 +33,169 @@ body {
 @layer base {
   * {
     border-color: #26262b;
+  }
+}
+
+/* Scrollbar helper for horizontal pill strips & mobile swipe decks */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Layered atmospheric hero backdrop */
+.hero-atmosphere {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 20% 0%, rgba(245, 158, 11, 0.16), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 88% 12%, rgba(220, 38, 38, 0.13), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 50% 100%, rgba(45, 212, 191, 0.08), transparent 65%);
+}
+
+/* Subtle dot-grid texture for editorial depth */
+.dot-grid {
+  background-image: radial-gradient(rgba(242, 241, 236, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle diagonal industrial stripe for Iron District */
+.hazard-strip {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f59e0b 0px,
+    #f59e0b 10px,
+    #0a0a0a 10px,
+    #0a0a0a 20px
+  );
+}
+
+/* Infinite marquee ribbon */
+@keyframes forge-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: forge-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Live slot pulse dot */
+@keyframes forge-live-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.live-dot-ring {
+  animation: forge-live-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hero deck progress fill */
+@keyframes forge-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.deck-progress-fill {
+  transform-origin: left center;
+  animation: forge-progress 4.5s linear forwards;
+}
+
+/* Smooth fade-up swap for interactive switchers */
+@keyframes forge-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-swap-enter {
+  animation: forge-card-enter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal animation */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pulse conditioning subtle red ambient bar glow */
+.pulse-glow {
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.28), 0 24px 60px -24px rgba(220, 38, 38, 0.45);
+}
+
+/* Stillness dual thermal ambient glow */
+.stillness-glow {
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.22), 0 24px 60px -24px rgba(45, 212, 191, 0.25);
+}
+
+/* Iron hard brutalist offset shadow */
+.iron-shadow {
+  box-shadow: 6px 6px 0 0 #f59e0b;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .live-dot-ring {
+    animation: none;
+    opacity: 0;
+  }
+
+  .deck-progress-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .card-swap-enter {
+    animation: none;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
