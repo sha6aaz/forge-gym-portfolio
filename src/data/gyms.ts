@@ -38,8 +38,8 @@ export const GYM_SITES: GymShowcase[] = [
     image: "/images/pulse-conditioning.jpg",
     imageAlt: "Pulse Conditioning boxing bags and dark turf training floor",
     accent: "#DC2626",
-    startingPrice: "₹4,200 / mo",
-    highlights: ["Weekly timetable", "Category filters", "Reserve toggle"],
+    startingPrice: "₹299 trial",
+    highlights: ["Weekly timetable", "Live spot counts", "FAQ & pricing"],
   },
   {
     slug: "apex-personal",
@@ -52,8 +52,8 @@ export const GYM_SITES: GymShowcase[] = [
     image: "/images/apex-personal.jpg",
     imageAlt: "Apex Private Training quiet strength bay with dumbbells and bench",
     accent: "#C29B61",
-    startingPrice: "₹14,500 / mo",
-    highlights: ["Coaching programs", "Trainer profiles", "Assessment form"],
+    startingPrice: "₹18,000 / mo",
+    highlights: ["4-step method", "Trainer bios", "Assessment booking"],
   },
   {
     slug: "nordic-recovery",
@@ -66,8 +66,8 @@ export const GYM_SITES: GymShowcase[] = [
     image: "/images/nordic-recovery.jpg",
     imageAlt: "Stillness Athletic dark timber sauna and cold plunge recovery space",
     accent: "#B08968",
-    startingPrice: "₹6,800 / mo",
-    highlights: ["Contrast guide", "Billing toggle", "Slot picker"],
+    startingPrice: "₹900 drop-in",
+    highlights: ["Sauna + plunge guide", "Billing toggle", "Slot picker"],
   },
 ];
 
