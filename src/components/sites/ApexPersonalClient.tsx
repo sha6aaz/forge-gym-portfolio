@@ -382,41 +382,41 @@ function AssessmentFormFields({
 }: BookingFormProps) {
   if (booked) {
     return (
-      <div className="border border-[#C29B61] bg-[#161412] p-6 sm:p-8">
-        <div className="flex h-9 w-9 items-center justify-center bg-[#C29B61] text-[#0F0E0D]">
+      <div className="rounded-md border border-[#A88346]! bg-[#FCFBF8] p-6 shadow-[0_8px_30px_rgba(23,20,17,0.08)] sm:p-8">
+        <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#171411] text-[#D6B67D]">
           <Check className="h-4 w-4" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 text-xl font-semibold text-[#F4F1EA]">
+        <h3 className="mt-4 text-xl font-semibold text-[#1A1714]">
           Assessment requested (demo confirmation)
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#A8A298]">
+        <p className="mt-2 text-sm leading-relaxed text-[#5C554C]">
           Thank you, {name}. This is a showcase booking preview — no real
           appointment has been charged or dispatched.
         </p>
-        <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-[#292622] pt-5 text-xs sm:grid-cols-2">
+        <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-[#DED8CC]! pt-5 text-xs sm:grid-cols-2">
           <div>
-            <dt className="uppercase tracking-wider text-[#9B958C]">Goal</dt>
-            <dd className="mt-1 font-medium text-[#F4F1EA]">{goal}</dd>
+            <dt className="uppercase tracking-wider text-[#7A5D2E]">Goal</dt>
+            <dd className="mt-1 font-medium text-[#1A1714]">{goal}</dd>
           </div>
           <div>
-            <dt className="uppercase tracking-wider text-[#9B958C]">
+            <dt className="uppercase tracking-wider text-[#7A5D2E]">
               Preferred coach
             </dt>
-            <dd className="mt-1 font-medium text-[#F4F1EA]">{coach}</dd>
+            <dd className="mt-1 font-medium text-[#1A1714]">{coach}</dd>
           </div>
           <div>
-            <dt className="uppercase tracking-wider text-[#9B958C]">Slot</dt>
-            <dd className="mt-1 font-mono text-[#F4F1EA]">{slot}</dd>
+            <dt className="uppercase tracking-wider text-[#7A5D2E]">Slot</dt>
+            <dd className="mt-1 font-mono text-[#1A1714]">{slot}</dd>
           </div>
           <div>
-            <dt className="uppercase tracking-wider text-[#9B958C]">Phone</dt>
-            <dd className="mt-1 font-mono text-[#F4F1EA]">{phone}</dd>
+            <dt className="uppercase tracking-wider text-[#7A5D2E]">Phone</dt>
+            <dd className="mt-1 font-mono text-[#1A1714]">{phone}</dd>
           </div>
         </dl>
         <button
           type="button"
           onClick={onReset}
-          className="mt-6 inline-flex min-h-[44px] items-center justify-center border border-[#34302B] px-5 text-xs font-semibold uppercase tracking-wider text-[#F4F1EA] transition-colors hover:border-[#C29B61] hover:text-[#C29B61]"
+          className="mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md border border-[#171411]/25! px-5 text-xs font-semibold uppercase tracking-wider text-[#1A1714] transition-colors hover:border-[#171411]! hover:bg-[#171411] hover:text-[#F4F1EA]"
         >
           Modify or submit another
         </button>
@@ -427,11 +427,11 @@ function AssessmentFormFields({
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 border border-[#292622] bg-[#161412] p-5 sm:p-8"
+      className="space-y-5 rounded-md border border-[#DED8CC]! bg-[#FCFBF8] p-5 shadow-[0_8px_30px_rgba(23,20,17,0.08)] sm:p-8"
       noValidate
     >
       <div>
-        <span className="mb-2 block text-xs uppercase tracking-wider text-[#9B958C]">
+        <span className="mb-2.5 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5C554C]">
           Primary goal
         </span>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -441,10 +441,10 @@ function AssessmentFormFields({
               type="button"
               onClick={() => setGoal(g)}
               aria-pressed={goal === g}
-              className={`min-h-[44px] border px-3.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29B61] ${
+              className={`min-h-[44px] rounded-md border px-3.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88346] ${
                 goal === g
-                  ? "border-[#C29B61] bg-[#C29B61]/15 font-medium text-[#F4F1EA]"
-                  : "border-[#292622] bg-[#0F0E0D] text-[#A8A298] hover:border-[#49433B]"
+                  ? "border-[#171411]! bg-[#171411] font-medium text-[#F4F1EA]"
+                  : "border-[#D4CCC0]! bg-[#F4F1EA] text-[#4A433B] hover:border-[#A88346]! hover:text-[#1A1714]"
               }`}
             >
               {g}
@@ -457,7 +457,7 @@ function AssessmentFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-coach`}
-            className="mb-2 block text-xs uppercase tracking-wider text-[#9B958C]"
+            className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5C554C]"
           >
             Preferred coach
           </label>
@@ -465,7 +465,7 @@ function AssessmentFormFields({
             id={`${idPrefix}-coach`}
             value={coach}
             onChange={(e) => setCoach(e.target.value)}
-            className="min-h-[48px] w-full border border-[#292622] bg-[#0F0E0D] px-3.5 text-base text-[#F4F1EA] focus:border-[#C29B61] focus:outline-none"
+            className="min-h-[48px] w-full rounded-md border border-[#D4CCC0]! bg-[#F4F1EA] px-3.5 text-base text-[#1A1714] focus:border-[#A88346]! focus:outline-none"
           >
             {COACH_OPTIONS.map((c) => (
               <option key={c} value={c}>
@@ -478,7 +478,7 @@ function AssessmentFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-slot`}
-            className="mb-2 block text-xs uppercase tracking-wider text-[#9B958C]"
+            className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5C554C]"
           >
             Preferred time slot
           </label>
@@ -486,7 +486,7 @@ function AssessmentFormFields({
             id={`${idPrefix}-slot`}
             value={slot}
             onChange={(e) => setSlot(e.target.value)}
-            className="min-h-[48px] w-full border border-[#292622] bg-[#0F0E0D] px-3.5 text-base text-[#F4F1EA] focus:border-[#C29B61] focus:outline-none"
+            className="min-h-[48px] w-full rounded-md border border-[#D4CCC0]! bg-[#F4F1EA] px-3.5 text-base text-[#1A1714] focus:border-[#A88346]! focus:outline-none"
           >
             {SLOTS.map((s) => (
               <option key={s} value={s}>
@@ -501,7 +501,7 @@ function AssessmentFormFields({
         <div>
           <label
             htmlFor={`${idPrefix}-name`}
-            className="mb-2 block text-xs uppercase tracking-wider text-[#9B958C]"
+            className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5C554C]"
           >
             Full name
           </label>
@@ -512,13 +512,13 @@ function AssessmentFormFields({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Siddharth Menon"
-            className="min-h-[48px] w-full border border-[#292622] bg-[#0F0E0D] px-3.5 text-base text-[#F4F1EA] placeholder:text-[#5F5A52] focus:border-[#C29B61] focus:outline-none"
+            className="min-h-[48px] w-full rounded-md border border-[#D4CCC0]! bg-[#F4F1EA] px-3.5 text-base text-[#1A1714] placeholder:text-[#6E655A] focus:border-[#A88346]! focus:outline-none"
           />
         </div>
         <div>
           <label
             htmlFor={`${idPrefix}-phone`}
-            className="mb-2 block text-xs uppercase tracking-wider text-[#9B958C]"
+            className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5C554C]"
           >
             Phone number
           </label>
@@ -529,7 +529,7 @@ function AssessmentFormFields({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98110 72340"
-            className="min-h-[48px] w-full border border-[#292622] bg-[#0F0E0D] px-3.5 text-base text-[#F4F1EA] placeholder:text-[#5F5A52] focus:border-[#C29B61] focus:outline-none"
+            className="min-h-[48px] w-full rounded-md border border-[#D4CCC0]! bg-[#F4F1EA] px-3.5 text-base text-[#1A1714] placeholder:text-[#6E655A] focus:border-[#A88346]! focus:outline-none"
           />
         </div>
       </div>
@@ -537,7 +537,7 @@ function AssessmentFormFields({
       <div>
         <label
           htmlFor={`${idPrefix}-note`}
-          className="mb-2 block text-xs uppercase tracking-wider text-[#9B958C]"
+          className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5C554C]"
         >
           Injuries or training history (optional)
         </label>
@@ -547,24 +547,24 @@ function AssessmentFormFields({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Tight left shoulder, returning after 8 months off"
-          className="min-h-[48px] w-full border border-[#292622] bg-[#0F0E0D] px-3.5 text-base text-[#F4F1EA] placeholder:text-[#5F5A52] focus:border-[#C29B61] focus:outline-none"
+          className="min-h-[48px] w-full rounded-md border border-[#D4CCC0]! bg-[#F4F1EA] px-3.5 text-base text-[#1A1714] placeholder:text-[#6E655A] focus:border-[#A88346]! focus:outline-none"
         />
       </div>
 
       {error && (
-        <p className="text-sm text-[#C29B61]" role="alert">
+        <p className="text-sm font-medium text-[#9A3F2B]" role="alert">
           {error}
         </p>
       )}
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-t border-[#DED8CC]! pt-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#C29B61] px-6 text-sm font-semibold text-[#0F0E0D] transition-colors hover:bg-[#CFA972] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29B61] sm:w-auto"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-[#A88346] px-6 text-sm font-semibold text-[#171411] transition-colors hover:bg-[#BC9655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171411] sm:w-auto"
         >
           Request free assessment
         </button>
-        <p className="font-mono text-[11px] text-[#9B958C]">
+        <p className="font-mono text-[11px] text-[#5C554C]">
           No payment required · Demo preview form
         </p>
       </div>
@@ -640,25 +640,25 @@ export function ApexPersonalClient() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#0F0E0D] text-[#F4F1EA]">
-      {/* 1. Sticky Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[#292622] bg-[#0F0E0D]/95 backdrop-blur-sm">
+    <div className="min-h-screen overflow-x-hidden bg-[#F4F1EA] text-[#1A1714]">
+      {/* 1. Sticky Navbar — Warm Espresso Members' Club Header */}
+      <header className="sticky top-0 z-40 border-b border-[#342E28]! bg-[#171411]/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="flex min-h-[44px] items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29B61]"
+            className="flex min-h-[44px] items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9A465]"
           >
-            <span className="h-4 w-px bg-[#C29B61]" aria-hidden="true" />
-            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#F4F1EA]">
+            <span className="h-4 w-[2px] bg-[#C9A465]" aria-hidden="true" />
+            <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#F4F1EA]">
               Apex
             </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-wider text-[#9B958C] sm:inline">
+            <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[#C4BBB0] sm:inline">
               Private Training
             </span>
           </a>
 
           <nav
-            className="hidden items-center gap-6 text-xs uppercase tracking-widest text-[#9B958C] lg:flex"
+            className="hidden items-center gap-6 text-xs uppercase tracking-[0.16em] text-[#C4BBB0] lg:flex"
             aria-label="Primary navigation"
           >
             {NAV_LINKS.map((link) => (
@@ -676,7 +676,7 @@ export function ApexPersonalClient() {
             <button
               type="button"
               onClick={() => openAssessmentDrawer()}
-              className="hidden min-h-[44px] items-center justify-center border border-[#C29B61] px-4 text-xs font-medium uppercase tracking-wider text-[#C29B61] transition-colors hover:bg-[#C29B61] hover:text-[#0F0E0D] sm:inline-flex"
+              className="hidden min-h-[44px] items-center justify-center rounded-md border border-[#C9A465]! px-4 text-xs font-medium uppercase tracking-[0.12em] text-[#D6B67D] transition-colors hover:bg-[#C9A465] hover:text-[#171411] sm:inline-flex"
             >
               Book Assessment
             </button>
@@ -686,7 +686,7 @@ export function ApexPersonalClient() {
               aria-expanded={mobileMenuOpen}
               aria-controls="apex-mobile-menu"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#292622] text-[#F4F1EA] transition-colors hover:border-[#C29B61] lg:hidden"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#3C352D]! text-[#F4F1EA] transition-colors hover:border-[#C9A465]! lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -701,10 +701,10 @@ export function ApexPersonalClient() {
         {mobileMenuOpen && (
           <div
             id="apex-mobile-menu"
-            className="border-t border-[#292622] bg-[#0F0E0D] lg:hidden"
+            className="border-t border-[#342E28]! bg-[#171411] lg:hidden"
           >
             <nav
-              className="mx-auto flex max-w-6xl flex-col divide-y divide-[#292622] px-4 py-2 sm:px-6"
+              className="mx-auto flex max-w-6xl flex-col divide-y divide-[#2B251F]! px-4 py-2 sm:px-6"
               aria-label="Mobile navigation"
             >
               {NAV_LINKS.map((link) => (
@@ -712,17 +712,17 @@ export function ApexPersonalClient() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-[48px] items-center justify-between text-sm uppercase tracking-widest text-[#C8C2B8] hover:text-[#F4F1EA]"
+                  className="flex min-h-[48px] items-center justify-between text-sm uppercase tracking-[0.16em] text-[#DED7CA] hover:text-[#F4F1EA]"
                 >
                   <span>{link.label}</span>
-                  <ArrowRight className="h-4 w-4 text-[#C29B61]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#C9A465]" aria-hidden="true" />
                 </a>
               ))}
               <div className="py-4">
                 <button
                   type="button"
                   onClick={() => openAssessmentDrawer()}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#C29B61] px-5 text-sm font-semibold text-[#0F0E0D]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-[#A88346] px-5 text-sm font-semibold text-[#171411]"
                 >
                   Book Free Assessment
                 </button>
@@ -733,32 +733,31 @@ export function ApexPersonalClient() {
       </header>
 
       <main id="top">
-        {/* 2. Full-Bleed Edge-to-Edge Hero */}
-        <section className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden border-b border-[#292622]">
+        {/* 2. Full-Bleed Espresso Hero */}
+        <section className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden border-b border-[#342E28]! bg-[#171411]">
           <img
             src="/images/apex-personal.jpg"
             alt="Apex Private Training studio bay with matte black dumbbells, inclined leather bench, cable stack, and natural window light"
             className="absolute inset-0 h-full w-full object-cover object-[58%_50%]"
           />
-          {/* Atmospheric directional scrims keeping studio dumbbells, leather bench & warm ceiling light clear */}
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#0F0E0D]/92 via-[#0F0E0D]/62 to-[#0F0E0D]/15"
+            className="absolute inset-0 bg-gradient-to-r from-[#171411]/94 via-[#171411]/66 to-[#171411]/18"
             aria-hidden="true"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-[#0F0E0D] via-[#0F0E0D]/25 to-[#0F0E0D]/35"
+            className="absolute inset-0 bg-gradient-to-t from-[#171411] via-[#171411]/25 to-[#171411]/40"
             aria-hidden="true"
           />
 
           <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pb-10 pt-16 sm:px-6 sm:pt-20 lg:px-8">
             <div className="max-w-xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C29B61]">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#D6B67D]">
                 Defence Colony · Delhi NCR
               </p>
               <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-tight text-[#F4F1EA] sm:text-5xl lg:text-6xl">
                 Quiet strength coaching, strictly 1-on-1.
               </h1>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-[#D8D3C9] sm:text-lg">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[#E0D9CD] sm:text-lg">
                 Three private bays, no waiting for a rack, and one senior coach
                 writing and tracking every session around your body and schedule.
               </p>
@@ -767,14 +766,14 @@ export function ApexPersonalClient() {
                 <button
                   type="button"
                   onClick={() => openAssessmentDrawer()}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 bg-[#C29B61] px-6 text-sm font-semibold text-[#0F0E0D] transition-colors hover:bg-[#CFA972] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29B61]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#A88346] px-6 text-sm font-semibold text-[#171411] transition-colors hover:bg-[#BC9655] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6B67D]"
                 >
                   <span>Book Free Assessment</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
                   href="#programs"
-                  className="inline-flex min-h-[48px] items-center justify-center border border-[#F4F1EA]/40 bg-[#0F0E0D]/45 px-6 text-sm font-medium text-[#F4F1EA] backdrop-blur-xs transition-colors hover:border-[#F4F1EA] hover:bg-[#0F0E0D]/75"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#F4F1EA]/40! bg-[#171411]/55 px-6 text-sm font-medium text-[#F4F1EA] backdrop-blur-xs transition-colors hover:border-[#F4F1EA]! hover:bg-[#171411]/85"
                 >
                   See Programs
                 </a>
@@ -782,58 +781,65 @@ export function ApexPersonalClient() {
             </div>
           </div>
 
-          {/* Pinned bottom spec strip */}
-          <div className="relative z-10 border-t border-[#F4F1EA]/15 bg-[#0F0E0D]/85 backdrop-blur-sm">
-            <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-[#292622] lg:grid-cols-4 lg:divide-y-0">
+          {/* Pinned bottom espresso spec strip */}
+          <div className="relative z-10 border-t border-[#F4F1EA]/15! bg-[#171411]/90 backdrop-blur-sm">
+            <div className="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-y divide-[#342E28]! lg:grid-cols-4 lg:divide-y-0">
               {HERO_SPECS.map((spec) => (
                 <div key={spec.value} className="px-4 py-4 sm:px-6">
-                  <p className="font-mono text-sm font-medium text-[#C29B61] sm:text-[15px]">
+                  <p className="font-mono text-sm font-medium text-[#D6B67D] sm:text-[15px]">
                     {spec.value}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#A8A298]">{spec.label}</p>
+                  <p className="mt-0.5 text-xs text-[#C4BBB0]">{spec.label}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 3. The Coaching Method (How It Works) */}
-        <section id="method" className="scroll-mt-16 border-b border-[#292622]">
+        {/* 3. The Coaching Method — Light Stone Cream */}
+        <section
+          id="method"
+          className="scroll-mt-16 border-b border-[#DED8CC]! bg-[#F4F1EA]"
+        >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7A5D2E]">
                   The Coaching Method
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+                <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#1A1714] sm:text-4xl">
                   Four steps from baseline screen to lasting strength.
                 </h2>
               </div>
-              <p className="max-w-sm text-sm leading-relaxed text-[#A8A298]">
+              <p className="max-w-sm text-sm leading-relaxed text-[#5C554C]">
                 Every client starts the exact same way — no guesswork workouts,
                 no rushed trial pitch, and no rotating floor trainers.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-px border border-[#292622] bg-[#292622] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {METHOD_STEPS.map((step) => (
                 <div
                   key={step.index}
-                  className="flex flex-col justify-between bg-[#141210] p-6 sm:p-7"
+                  className="flex flex-col justify-between rounded-md border border-[#DED8CC]! border-t-2 border-t-[#A88346]! bg-[#FCFBF8] p-6 shadow-[0_1px_3px_rgba(23,20,17,0.04)] sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="text-[#C29B61]">{step.index}</span>
-                      <span className="text-[#9B958C]">{step.timing.split(" · ")[0]}</span>
+                      <span className="font-medium text-[#7A5D2E]">
+                        {step.index}
+                      </span>
+                      <span className="text-[#5C554C]">
+                        {step.timing.split(" · ")[0]}
+                      </span>
                     </div>
-                    <h3 className="mt-5 text-lg font-semibold text-[#F4F1EA]">
+                    <h3 className="mt-5 text-lg font-semibold text-[#1A1714]">
                       {step.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#A8A298]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#5C554C]">
                       {step.description}
                     </p>
                   </div>
-                  <p className="mt-6 border-t border-[#292622] pt-3 font-mono text-[11px] text-[#C8C2B8]">
+                  <p className="mt-6 border-t border-[#DED8CC]! pt-3 font-mono text-[11px] text-[#5C554C]">
                     {step.timing}
                   </p>
                 </div>
@@ -842,19 +848,19 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 4. Inside the Private Studio */}
-        <section className="border-b border-[#292622] bg-[#13110F]">
+        {/* 4. Inside the Private Studio — Soft Warm Linen */}
+        <section className="border-b border-[#DED8CC]! bg-[#ECE7DC]">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#755829]">
                   Inside the Private Studio
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+                <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#1A1714] sm:text-4xl">
                   Built for focus, privacy, and zero queues.
                 </h2>
               </div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#9B958C]">
+              <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#5C554C]">
                 3,200 sq ft · First Floor · Defence Colony
               </p>
             </div>
@@ -863,23 +869,27 @@ export function ApexPersonalClient() {
               {STUDIO_FEATURES.map((feature) => (
                 <article
                   key={feature.index}
-                  className="border border-[#292622] bg-[#0F0E0D] p-6 sm:p-8"
+                  className="rounded-md border border-[#DED8CC]! bg-[#FCFBF8] p-6 shadow-[0_1px_3px_rgba(23,20,17,0.04)] sm:p-8"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                    <span className="text-[#C29B61]">{feature.index}</span>
-                    <span className="text-[#9B958C]">{feature.spec}</span>
+                    <span className="font-medium text-[#7A5D2E]">
+                      {feature.index}
+                    </span>
+                    <span className="rounded-md border border-[#DED8CC]! bg-[#F4F1EA] px-2.5 py-1 text-[11px] text-[#5C554C]">
+                      {feature.spec}
+                    </span>
                   </div>
-                  <h3 className="mt-4 text-xl font-semibold text-[#F4F1EA]">
+                  <h3 className="mt-4 text-xl font-semibold text-[#1A1714]">
                     {feature.name}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A8A298]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#5C554C]">
                     {feature.description}
                   </p>
-                  <ul className="mt-5 space-y-2 border-t border-[#292622] pt-4 text-xs text-[#C8C2B8]">
+                  <ul className="mt-5 space-y-2.5 border-t border-[#DED8CC]! pt-4 text-xs text-[#3D3730]">
                     {feature.details.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <span
-                          className="mt-1.5 h-1 w-1 shrink-0 bg-[#C29B61]"
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A88346]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -892,19 +902,22 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 5. Flagship Training Programs (Interactive Selector) */}
-        <section id="programs" className="scroll-mt-16 border-b border-[#292622]">
+        {/* 5. Flagship Training Programs — Light Stone Cream */}
+        <section
+          id="programs"
+          className="scroll-mt-16 border-b border-[#DED8CC]! bg-[#F4F1EA]"
+        >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7A5D2E]">
                   Training Programs
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+                <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#1A1714] sm:text-4xl">
                   Three flagship coaching blocks.
                 </h2>
               </div>
-              <p className="font-mono text-xs text-[#9B958C]">
+              <p className="font-mono text-xs text-[#5C554C]">
                 Transparent monthly tiers · ₹18,000 — ₹28,000 / mo
               </p>
             </div>
@@ -926,24 +939,44 @@ export function ApexPersonalClient() {
                     aria-selected={isSelected}
                     aria-controls={`panel-${prog.id}`}
                     onClick={() => setSelectedProgramId(prog.id)}
-                    className={`min-h-[120px] border p-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29B61] ${
+                    className={`min-h-[124px] rounded-md border p-5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88346] ${
                       isSelected
-                        ? "border-[#C29B61] bg-[#191613]"
-                        : "border-[#292622] bg-[#13110F] hover:border-[#49433B]"
+                        ? "border-[#171411]! bg-[#171411] text-[#F4F1EA] shadow-[0_6px_20px_rgba(23,20,17,0.14)]"
+                        : "border-[#DED8CC]! bg-[#FCFBF8] text-[#1A1714] hover:border-[#A88346]!"
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono text-xs">
                       <span
-                        className={isSelected ? "text-[#C29B61]" : "text-[#9B958C]"}
+                        className={
+                          isSelected
+                            ? "text-[#D6B67D]"
+                            : "font-medium text-[#7A5D2E]"
+                        }
                       >
                         {prog.index}
                       </span>
-                      <span className="text-[#C29B61]">{prog.priceMonthly}</span>
+                      <span
+                        className={
+                          isSelected
+                            ? "font-medium text-[#D6B67D]"
+                            : "font-medium text-[#7A5D2E]"
+                        }
+                      >
+                        {prog.priceMonthly}
+                      </span>
                     </div>
-                    <p className="mt-3 text-lg font-semibold text-[#F4F1EA]">
+                    <p
+                      className={`mt-3 text-lg font-semibold ${
+                        isSelected ? "text-[#F4F1EA]" : "text-[#1A1714]"
+                      }`}
+                    >
                       {prog.name}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A8A298]">
+                    <p
+                      className={`mt-1 text-xs leading-relaxed ${
+                        isSelected ? "text-[#C9C1B5]" : "text-[#5C554C]"
+                      }`}
+                    >
                       {prog.tagline}
                     </p>
                   </button>
@@ -956,71 +989,71 @@ export function ApexPersonalClient() {
               role="tabpanel"
               id={`panel-${activeProgram.id}`}
               aria-labelledby={`tab-${activeProgram.id}`}
-              className="mt-6 grid grid-cols-1 gap-8 border border-[#292622] bg-[#161412] p-6 sm:p-8 lg:grid-cols-12"
+              className="mt-6 grid grid-cols-1 gap-8 rounded-md border border-[#DED8CC]! border-t-2 border-t-[#A88346]! bg-[#FCFBF8] p-6 shadow-[0_2px_10px_rgba(23,20,17,0.05)] sm:p-8 lg:grid-cols-12"
             >
               <div className="lg:col-span-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="text-2xl font-semibold text-[#F4F1EA]">
+                  <h3 className="text-2xl font-semibold text-[#1A1714]">
                     {activeProgram.name}
                   </h3>
-                  <span className="font-mono text-xl font-medium text-[#C29B61]">
+                  <span className="font-mono text-xl font-medium text-[#7A5D2E]">
                     {activeProgram.priceMonthly}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-xs text-[#9B958C]">
+                <p className="mt-1 font-mono text-xs text-[#5C554C]">
                   {activeProgram.tierRange}
                 </p>
-                <p className="mt-5 text-sm leading-relaxed text-[#C8C2B8]">
+                <p className="mt-5 text-sm leading-relaxed text-[#3D3730]">
                   {activeProgram.summary}
                 </p>
 
-                <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#292622] pt-5 sm:grid-cols-3">
+                <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[#DED8CC]! pt-5 sm:grid-cols-3">
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9B958C]">
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#7A5D2E]">
                       Session frequency
                     </dt>
-                    <dd className="mt-1 text-xs font-medium text-[#F4F1EA]">
+                    <dd className="mt-1 text-xs font-medium text-[#1A1714]">
                       {activeProgram.frequency}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9B958C]">
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#7A5D2E]">
                       Nutrition check-in
                     </dt>
-                    <dd className="mt-1 text-xs font-medium text-[#F4F1EA]">
+                    <dd className="mt-1 text-xs font-medium text-[#1A1714]">
                       {activeProgram.nutritionCadence}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9B958C]">
+                    <dt className="font-mono text-[11px] uppercase tracking-wider text-[#7A5D2E]">
                       Typical block
                     </dt>
-                    <dd className="mt-1 text-xs font-medium text-[#F4F1EA]">
+                    <dd className="mt-1 text-xs font-medium text-[#1A1714]">
                       {activeProgram.duration}
                     </dd>
                   </div>
                 </dl>
 
-                <div className="mt-6 border-t border-[#292622] pt-5">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#9B958C]">
+                <div className="mt-6 border-t border-[#DED8CC]! pt-5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#7A5D2E]">
                     Who it fits
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#A8A298]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#5C554C]">
                     {activeProgram.bestFor}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between border-t border-[#292622] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <div className="flex flex-col justify-between border-t border-[#DED8CC]! pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#C29B61]">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#7A5D2E]">
                     Included every month
                   </p>
-                  <ul className="mt-4 space-y-3 text-sm text-[#D8D3C9]">
+                  <ul className="mt-4 space-y-3 text-sm text-[#2F2A24]">
                     {activeProgram.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5">
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#C29B61]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#A88346]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -1035,12 +1068,15 @@ export function ApexPersonalClient() {
                     onClick={() =>
                       openAssessmentDrawer({ goalName: activeProgram.goalPreset })
                     }
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#C29B61] px-5 text-sm font-semibold text-[#0F0E0D] transition-colors hover:bg-[#CFA972]"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#171411] px-5 text-sm font-semibold text-[#F4F1EA] transition-colors hover:bg-[#2A241E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88346]"
                   >
                     <span>Book assessment for {activeProgram.name}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 text-[#D6B67D]"
+                      aria-hidden="true"
+                    />
                   </button>
-                  <p className="text-center font-mono text-[11px] text-[#9B958C]">
+                  <p className="text-center font-mono text-[11px] text-[#5C554C]">
                     GST extra as applicable · No annual lock-in
                   </p>
                 </div>
@@ -1049,22 +1085,22 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 6. Coaches */}
+        {/* 6. Coaches — Soft Warm Linen */}
         <section
           id="coaches"
-          className="scroll-mt-16 border-b border-[#292622] bg-[#13110F]"
+          className="scroll-mt-16 border-b border-[#DED8CC]! bg-[#ECE7DC]"
         >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#755829]">
                   Senior Coaching Team
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+                <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#1A1714] sm:text-4xl">
                   Experienced coaches, capped client rosters.
                 </h2>
               </div>
-              <p className="max-w-sm text-sm text-[#A8A298]">
+              <p className="max-w-sm text-sm text-[#5C554C]">
                 Every coach carries a maximum of 14 active clients so session
                 notes, form videos, and check-ins stay sharp.
               </p>
@@ -1074,44 +1110,46 @@ export function ApexPersonalClient() {
               {COACHES.map((member) => (
                 <article
                   key={member.id}
-                  className="flex flex-col justify-between border border-[#292622] bg-[#0F0E0D] p-6"
+                  className="flex flex-col justify-between rounded-md border border-[#DED8CC]! bg-[#FCFBF8] p-6 shadow-[0_1px_3px_rgba(23,20,17,0.04)] sm:p-7"
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <span
-                        className="flex h-12 w-12 items-center justify-center border border-[#C29B61]/50 bg-[#191613] font-mono text-sm font-medium text-[#C29B61]"
+                        className="flex h-12 w-12 items-center justify-center rounded-md border border-[#A88346]/60! bg-[#171411] font-mono text-sm font-medium text-[#D6B67D]"
                         aria-hidden="true"
                       >
                         {member.initials}
                       </span>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#9B958C]">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#5C554C]">
                         {member.experience}
                       </span>
                     </div>
 
-                    <h3 className="mt-5 text-xl font-semibold text-[#F4F1EA]">
+                    <h3 className="mt-5 text-xl font-semibold text-[#1A1714]">
                       {member.name}
                     </h3>
-                    <p className="mt-0.5 text-sm text-[#C29B61]">{member.role}</p>
-                    <p className="mt-3 font-mono text-[11px] text-[#9B958C]">
+                    <p className="mt-0.5 text-sm font-medium text-[#7A5D2E]">
+                      {member.role}
+                    </p>
+                    <p className="mt-3 font-mono text-[11px] text-[#5C554C]">
                       {member.certs}
                     </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#A8A298]">
+                    <p className="mt-4 text-sm leading-relaxed text-[#4A433B]">
                       {member.bio}
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-[#292622] pt-4">
-                    <p className="font-mono text-[11px] text-[#C8C2B8]">
+                  <div className="mt-6 border-t border-[#DED8CC]! pt-4">
+                    <p className="font-mono text-[11px] font-medium text-[#1A1714]">
                       Specialty: {member.specialty}
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-[#9B958C]">
+                    <p className="mt-1 font-mono text-[11px] text-[#5C554C]">
                       {member.hours}
                     </p>
                     <button
                       type="button"
                       onClick={() => openAssessmentDrawer({ coachName: member.name })}
-                      className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center border border-[#34302B] px-4 text-xs font-semibold uppercase tracking-wider text-[#F4F1EA] transition-colors hover:border-[#C29B61] hover:text-[#C29B61]"
+                      className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-[#171411]/25! px-4 text-xs font-semibold uppercase tracking-wider text-[#1A1714] transition-colors hover:border-[#171411]! hover:bg-[#171411] hover:text-[#F4F1EA]"
                     >
                       Book with {member.name.split(" ")[0]}
                     </button>
@@ -1122,19 +1160,22 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 7. Client Results & Stories */}
-        <section id="results" className="scroll-mt-16 border-b border-[#292622]">
+        {/* 7. Client Results & Stories — Light Stone Cream */}
+        <section
+          id="results"
+          className="scroll-mt-16 border-b border-[#DED8CC]! bg-[#F4F1EA]"
+        >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7A5D2E]">
                   Client Results
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+                <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#1A1714] sm:text-4xl">
                   Steady progress over real-world timelines.
                 </h2>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#9B958C]">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#5C554C]">
                 Sample showcase client stories
               </p>
             </div>
@@ -1143,48 +1184,50 @@ export function ApexPersonalClient() {
               {CLIENT_RESULTS.map((story) => (
                 <article
                   key={story.name}
-                  className="flex flex-col justify-between border border-[#292622] bg-[#141210] p-6"
+                  className="flex flex-col justify-between rounded-md border border-[#DED8CC]! bg-[#FCFBF8] p-6 shadow-[0_1px_3px_rgba(23,20,17,0.04)] sm:p-7"
                 >
                   <div>
-                    <div className="flex items-center justify-between font-mono text-xs text-[#9B958C]">
+                    <div className="flex items-center justify-between font-mono text-xs text-[#5C554C]">
                       <span>{story.program.split(" (")[0]}</span>
-                      <span className="text-[#C29B61]">{story.timeline}</span>
+                      <span className="font-medium text-[#7A5D2E]">
+                        {story.timeline}
+                      </span>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold leading-snug text-[#F4F1EA]">
+                    <h3 className="mt-4 text-lg font-semibold leading-snug text-[#1A1714]">
                       {story.headline}
                     </h3>
 
-                    <dl className="mt-5 divide-y divide-[#292622] border-y border-[#292622]">
+                    <dl className="mt-5 divide-y divide-[#DED8CC]! border-y border-[#DED8CC]!">
                       {story.metrics.map((metric) => (
                         <div
                           key={metric.label}
                           className="flex items-center justify-between py-2.5 text-xs"
                         >
-                          <dt className="text-[#9B958C]">{metric.label}</dt>
-                          <dd className="font-mono font-medium text-[#F4F1EA]">
+                          <dt className="text-[#5C554C]">{metric.label}</dt>
+                          <dd className="font-mono font-medium text-[#1A1714]">
                             {metric.value}
                           </dd>
                         </div>
                       ))}
                     </dl>
 
-                    <blockquote className="mt-5 text-sm leading-relaxed text-[#A8A298]">
+                    <blockquote className="mt-5 text-sm leading-relaxed text-[#4A433B]">
                       &ldquo;{story.quote}&rdquo;
                     </blockquote>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-3 border-t border-[#292622] pt-4">
+                  <div className="mt-6 flex items-center gap-3 border-t border-[#DED8CC]! pt-4">
                     <span
-                      className="flex h-9 w-9 items-center justify-center border border-[#34302B] bg-[#0F0E0D] font-mono text-xs text-[#C29B61]"
+                      className="flex h-9 w-9 items-center justify-center rounded-md border border-[#DED8CC]! bg-[#ECE7DC] font-mono text-xs font-medium text-[#7A5D2E]"
                       aria-hidden="true"
                     >
                       {story.initials}
                     </span>
                     <div>
-                      <p className="text-sm font-medium text-[#F4F1EA]">
+                      <p className="text-sm font-medium text-[#1A1714]">
                         {story.name}
                       </p>
-                      <p className="text-xs text-[#9B958C]">{story.profile}</p>
+                      <p className="text-xs text-[#5C554C]">{story.profile}</p>
                     </div>
                   </div>
                 </article>
@@ -1193,44 +1236,44 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 8. Interactive Free Assessment Booking Section */}
+        {/* 8. Interactive Free Assessment Booking Band — Rich Warm Espresso CTA Band */}
         <section
           id="assessment"
-          className="scroll-mt-16 border-b border-[#292622] bg-[#13110F]"
+          className="scroll-mt-16 border-b border-[#342E28]! bg-[#171411] text-[#F4F1EA]"
         >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-5">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6B67D]">
                   Free 45-Minute Assessment
                 </p>
-                <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+                <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
                   See the room and meet your coach first.
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[#A8A298]">
+                <p className="mt-4 text-sm leading-relaxed text-[#C9C1B5]">
                   We run a calm movement screen, discuss past injuries or time
                   constraints, and walk you through a realistic 12-week plan
                   before you decide whether to join.
                 </p>
 
-                <ul className="mt-8 space-y-3 border-t border-[#292622] pt-6 text-sm text-[#C8C2B8]">
+                <ul className="mt-8 space-y-3 border-t border-[#342E28]! pt-6 text-sm text-[#DED7CA]">
                   <li className="flex items-start gap-2.5">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C29B61]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A465]"
                       aria-hidden="true"
                     />
                     <span>Zero high-pressure sales pitch or front-desk call center</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C29B61]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A465]"
                       aria-hidden="true"
                     />
                     <span>Walk out with written takeaways from your screen</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C29B61]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A465]"
                       aria-hidden="true"
                     />
                     <span>Complimentary valet parking at Defence Colony entrance</span>
@@ -1263,37 +1306,40 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 9. FAQ Accordion */}
-        <section id="faq" className="scroll-mt-16 border-b border-[#292622]">
+        {/* 9. FAQ Accordion — Light Stone Cream */}
+        <section
+          id="faq"
+          className="scroll-mt-16 border-b border-[#DED8CC]! bg-[#F4F1EA]"
+        >
           <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7A5D2E]">
               Questions & Policies
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F4F1EA] sm:text-4xl">
+            <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#1A1714] sm:text-4xl">
               Frequently asked before starting.
             </h2>
 
-            <div className="mt-10 divide-y divide-[#292622] border-y border-[#292622]">
+            <div className="mt-10 divide-y divide-[#DED8CC]! rounded-md border border-[#DED8CC]! bg-[#FCFBF8] shadow-[0_1px_3px_rgba(23,20,17,0.04)]">
               {FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q}>
+                  <div key={item.q} className="px-5 sm:px-7">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
                       aria-controls={`apex-faq-${idx}`}
-                      className="flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-[#F4F1EA] transition-colors hover:text-[#C29B61] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29B61]"
+                      className="flex min-h-[60px] w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-[#1A1714] transition-colors hover:text-[#7A5D2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A88346]"
                     >
                       <span>{item.q}</span>
                       {isOpen ? (
                         <Minus
-                          className="h-4 w-4 shrink-0 text-[#C29B61]"
+                          className="h-4 w-4 shrink-0 text-[#A88346]"
                           aria-hidden="true"
                         />
                       ) : (
                         <Plus
-                          className="h-4 w-4 shrink-0 text-[#9B958C]"
+                          className="h-4 w-4 shrink-0 text-[#5C554C]"
                           aria-hidden="true"
                         />
                       )}
@@ -1301,7 +1347,7 @@ export function ApexPersonalClient() {
                     {isOpen && (
                       <div
                         id={`apex-faq-${idx}`}
-                        className="pb-5 pr-8 text-sm leading-relaxed text-[#A8A298]"
+                        className="pb-5 pr-8 text-sm leading-relaxed text-[#5C554C]"
                       >
                         {item.a}
                       </div>
@@ -1313,37 +1359,37 @@ export function ApexPersonalClient() {
           </div>
         </section>
 
-        {/* 10. Location, Hours, Parking & WhatsApp / Call CTA */}
+        {/* 10. Location, Hours, Parking & Direct Line — Soft Warm Linen */}
         <section
           id="studio"
-          className="scroll-mt-16 border-b border-[#292622] bg-[#13110F]"
+          className="scroll-mt-16 border-b border-[#DED8CC]! bg-[#ECE7DC]"
         >
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              <div className="border border-[#292622] bg-[#0F0E0D] p-6 sm:p-8 lg:col-span-7">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="rounded-md border border-[#DED8CC]! bg-[#FCFBF8] p-6 shadow-[0_1px_3px_rgba(23,20,17,0.04)] sm:p-8 lg:col-span-7">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#7A5D2E]">
                   Visit the Studio
                 </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F4F1EA] sm:text-3xl">
+                <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#1A1714] sm:text-3xl">
                   Defence Colony, New Delhi.
                 </h2>
 
-                <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#292622] pt-6 sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#DED8CC]! pt-6 sm:grid-cols-2">
                   <div className="flex items-start gap-3">
                     <MapPin
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C29B61]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#A88346]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs uppercase tracking-wider text-[#9B958C]">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#7A5D2E]">
                         Address
                       </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#F4F1EA]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#1A1714]">
                         D-24, First Floor, Defence Colony Market Road,
                         <br />
                         New Delhi 110024
                       </p>
-                      <p className="mt-2 text-xs text-[#9B958C]">
+                      <p className="mt-2 text-xs text-[#5C554C]">
                         Private lift access · 4 min from Moolchand Metro
                       </p>
                     </div>
@@ -1351,24 +1397,24 @@ export function ApexPersonalClient() {
 
                   <div className="flex items-start gap-3">
                     <Clock
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#C29B61]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#A88346]"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs uppercase tracking-wider text-[#9B958C]">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#7A5D2E]">
                         Hours & Parking
                       </p>
-                      <dl className="mt-1.5 space-y-1 font-mono text-xs text-[#F4F1EA]">
+                      <dl className="mt-1.5 space-y-1 font-mono text-xs text-[#1A1714]">
                         <div className="flex justify-between gap-4">
-                          <dt className="text-[#9B958C]">Mon – Sat</dt>
+                          <dt className="text-[#5C554C]">Mon – Sat</dt>
                           <dd>06:00 — 21:30</dd>
                         </div>
                         <div className="flex justify-between gap-4">
-                          <dt className="text-[#9B958C]">Sunday</dt>
+                          <dt className="text-[#5C554C]">Sunday</dt>
                           <dd>07:30 — 15:00</dd>
                         </div>
                       </dl>
-                      <p className="mt-2 text-xs text-[#9B958C]">
+                      <p className="mt-2 text-xs text-[#5C554C]">
                         Complimentary valet parking outside Block D gate
                       </p>
                     </div>
@@ -1376,15 +1422,15 @@ export function ApexPersonalClient() {
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between border border-[#292622] bg-[#161412] p-6 sm:p-8 lg:col-span-5">
+              <div className="flex flex-col justify-between rounded-md border border-[#342E28]! bg-[#171411] p-6 text-[#F4F1EA] sm:p-8 lg:col-span-5">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C29B61]">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6B67D]">
                     Direct Line (Demo Placeholder)
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold text-[#F4F1EA]">
+                  <h3 className="mt-2.5 text-xl font-semibold text-[#F4F1EA]">
                     Prefer to speak with a coach directly?
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A8A298]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#C9C1B5]">
                     Ask about current early-morning bay availability, partner
                     slots, or returning from an injury. Contact details below are
                     showcase placeholders.
@@ -1394,17 +1440,17 @@ export function ApexPersonalClient() {
                 <div className="mt-7 space-y-3">
                   <a
                     href="tel:+919811000000"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-[#34302B] bg-[#0F0E0D] px-5 text-sm font-medium text-[#F4F1EA] transition-colors hover:border-[#C29B61] hover:text-[#C29B61]"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md border border-[#494037]! bg-[#211C17] px-5 text-sm font-medium text-[#F4F1EA] transition-colors hover:border-[#C9A465]! hover:text-[#D6B67D]"
                   >
-                    <Phone className="h-4 w-4 text-[#C29B61]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#C9A465]" aria-hidden="true" />
                     <span className="font-mono">+91 98110 00000</span>
-                    <span className="text-xs text-[#9B958C]">(Demo)</span>
+                    <span className="text-xs text-[#C4BBB0]">(Demo)</span>
                   </a>
                   <a
                     href="https://wa.me/919811000000"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#C29B61] px-5 text-sm font-semibold text-[#0F0E0D] transition-colors hover:bg-[#CFA972]"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#A88346] px-5 text-sm font-semibold text-[#171411] transition-colors hover:bg-[#BC9655]"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>WhatsApp Studio (Demo)</span>
@@ -1416,28 +1462,28 @@ export function ApexPersonalClient() {
         </section>
       </main>
 
-      {/* 11. Full 4-Column Dark Footer */}
-      <footer className="bg-[#0B0A09] pb-24 pt-14 text-sm">
+      {/* 11. Full 4-Column Warm Espresso Footer */}
+      <footer className="bg-[#171411] pb-24 pt-14 text-sm text-[#F4F1EA]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 border-b border-[#292622] pb-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-10 border-b border-[#342E28]! pb-12 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="flex items-center gap-2.5">
-                <span className="h-4 w-px bg-[#C29B61]" aria-hidden="true" />
-                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[#F4F1EA]">
+                <span className="h-4 w-[2px] bg-[#C9A465]" aria-hidden="true" />
+                <span className="text-sm font-semibold uppercase tracking-[0.2em] text-[#F4F1EA]">
                   Apex
                 </span>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-[#9B958C]">
+              <p className="mt-4 text-xs leading-relaxed text-[#C4BBB0]">
                 Private 1-on-1 strength and coaching studio in Defence Colony,
                 Delhi NCR. Capped at three clients on the floor per hour.
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[#F4F1EA]">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[#D6B67D]">
                 Navigate
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-[#9B958C]">
+              <ul className="mt-4 space-y-2.5 text-xs text-[#C4BBB0]">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
@@ -1452,10 +1498,10 @@ export function ApexPersonalClient() {
             </div>
 
             <div>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[#F4F1EA]">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[#D6B67D]">
                 Programs
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-[#9B958C]">
+              <ul className="mt-4 space-y-2.5 text-xs text-[#C4BBB0]">
                 <li>
                   <a
                     href="#programs"
@@ -1483,17 +1529,17 @@ export function ApexPersonalClient() {
                     Mobility & Posture — ₹18,000/mo
                   </a>
                 </li>
-                <li className="pt-1 font-mono text-[11px] text-[#7D776F]">
+                <li className="pt-1 font-mono text-[11px] text-[#B5AC9F]">
                   Partner 2-on-1 available on request
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-[#F4F1EA]">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-[#D6B67D]">
                 Studio Contact
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs text-[#9B958C]">
+              <ul className="mt-4 space-y-2.5 text-xs text-[#C4BBB0]">
                 <li>D-24, Defence Colony Market Rd, New Delhi</li>
                 <li className="font-mono">Mon–Sat · 06:00 — 21:30</li>
                 <li className="font-mono">+91 98110 00000 (Demo)</li>
@@ -1502,7 +1548,7 @@ export function ApexPersonalClient() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-2 text-xs text-[#7D776F] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-2 text-xs text-[#B5AC9F] sm:flex-row sm:items-center sm:justify-between">
             <p>Apex Private Training — Portfolio Showcase Concept</p>
             <p className="font-mono text-[11px]">
               Forms, phone numbers & client stories are illustrative demo data.
@@ -1511,27 +1557,27 @@ export function ApexPersonalClient() {
         </div>
       </footer>
 
-      {/* Assessment Slide-Over Drawer */}
+      {/* Assessment Slide-Over Drawer — Stone & Alabaster */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex justify-end bg-[#171411]/70 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="apex-drawer-title"
           onClick={() => setDrawerOpen(false)}
         >
           <div
-            className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#292622] bg-[#0F0E0D]"
+            className="flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#DED8CC]! bg-[#F4F1EA]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#292622] bg-[#0F0E0D]/95 px-5 py-4 backdrop-blur-sm sm:px-7">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#DED8CC]! bg-[#FCFBF8]/95 px-5 py-4 backdrop-blur-sm sm:px-7">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#C29B61]">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#7A5D2E]">
                   Free 45-Min Assessment
                 </p>
                 <h2
                   id="apex-drawer-title"
-                  className="text-lg font-semibold text-[#F4F1EA]"
+                  className="text-lg font-semibold text-[#1A1714]"
                 >
                   Reserve your studio visit
                 </h2>
@@ -1540,7 +1586,7 @@ export function ApexPersonalClient() {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close assessment drawer"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#292622] text-[#F4F1EA] transition-colors hover:border-[#C29B61]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[#DED8CC]! bg-[#F4F1EA] text-[#1A1714] transition-colors hover:border-[#171411]! hover:bg-[#171411] hover:text-[#F4F1EA]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

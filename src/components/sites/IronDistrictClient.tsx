@@ -82,6 +82,17 @@ interface FaqItem {
   a: string;
 }
 
+const HAZARD_STRIPE_STYLE = {
+  backgroundImage:
+    "repeating-linear-gradient(-45deg, #F59E0B 0px, #F59E0B 10px, #0A0A0A 10px, #0A0A0A 20px)",
+};
+
+const STEEL_GRID_STYLE = {
+  backgroundImage:
+    "linear-gradient(to right, #2E2E33 1px, transparent 1px), linear-gradient(to bottom, #2E2E33 1px, transparent 1px)",
+  backgroundSize: "40px 40px",
+};
+
 const NAV_LINKS = [
   { href: "#facility", label: "Facility" },
   { href: "#programs", label: "Programs" },
@@ -511,26 +522,39 @@ export function IronDistrictClient() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#0C0C0E] text-[#F1EFEA]">
-      {/* 1. Sticky Navbar + Mobile Drawer */}
-      <header className="sticky top-0 z-40 border-b border-[#252529] bg-[#0C0C0E]/92 backdrop-blur-md">
+    <div className="min-h-screen overflow-x-hidden rounded-none bg-[#0A0A0A] text-[#F4F3EE] selection:bg-[#F59E0B] selection:text-[#0A0A0A]">
+      {/* 1. Sticky Brutalist Steel Navbar + Mobile Drawer */}
+      <header className="sticky top-0 z-40 border-b-2 border-[#F59E0B] bg-[#0A0A0A]/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E05A2B]">
-            <span className="h-5 w-1.5 bg-[#E05A2B]" aria-hidden="true" />
-            <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#F1EFEA] sm:text-base">
-              Iron District
+          <a
+            href="#top"
+            className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F59E0B]"
+          >
+            <span
+              className="inline-flex h-8 w-8 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] font-mono text-xs font-bold tracking-tighter text-[#0A0A0A]"
+              aria-hidden="true"
+            >
+              ID
             </span>
+            <div className="flex flex-col leading-none">
+              <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#F4F3EE] sm:text-base">
+                Iron District
+              </span>
+              <span className="mt-0.5 hidden font-mono text-[9px] uppercase tracking-[0.22em] text-[#F59E0B] sm:block">
+                Shed 04 · Steel &amp; Kilo
+              </span>
+            </div>
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 text-xs font-medium uppercase tracking-widest text-[#9E9B93] lg:flex"
+            className="hidden items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B8B6AE] lg:flex"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="py-2 transition-colors hover:text-[#F1EFEA]"
+                className="border-b-2 border-transparent py-1.5 transition-colors hover:border-[#F59E0B] hover:text-[#F4F3EE]"
               >
                 {link.label}
               </a>
@@ -541,7 +565,7 @@ export function IronDistrictClient() {
             <button
               type="button"
               onClick={() => openModal("day-pass", "Day Pass")}
-              className="hidden min-h-[44px] items-center justify-center bg-[#E05A2B] px-4 text-xs font-semibold uppercase tracking-wider text-[#0C0C0E] transition-colors hover:bg-[#EB6B3F] sm:inline-flex"
+              className="hidden min-h-[44px] items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] px-4 text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:bg-[#FBBF24] hover:border-[#FBBF24] sm:inline-flex"
             >
               Book Day Pass
             </button>
@@ -552,7 +576,7 @@ export function IronDistrictClient() {
               aria-expanded={mobileMenuOpen}
               aria-controls="iron-mobile-drawer"
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-11 w-11 items-center justify-center border border-[#252529] bg-[#121215] text-[#F1EFEA] transition-colors hover:border-[#F1EFEA] lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-none border-2 border-[#2E2E33] bg-[#18181A] text-[#F4F3EE] transition-colors hover:border-[#F59E0B] lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -567,25 +591,25 @@ export function IronDistrictClient() {
         {mobileMenuOpen && (
           <div
             id="iron-mobile-drawer"
-            className="border-t border-[#252529] bg-[#0C0C0E] px-4 pb-5 pt-3 lg:hidden"
+            className="border-t-2 border-[#2E2E33] bg-[#111113] px-4 pb-5 pt-3 lg:hidden"
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#1D1D22]">
+            <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#2E2E33]">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-[48px] items-center justify-between text-sm font-medium uppercase tracking-widest text-[#D8D5CD] transition-colors hover:text-[#E05A2B]"
+                  className="flex min-h-[48px] items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-[#E6E4DD] transition-colors hover:text-[#F59E0B]"
                 >
                   <span>{link.label}</span>
-                  <ArrowRight className="h-4 w-4 text-[#6B6A6E]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                 </a>
               ))}
             </nav>
             <button
               type="button"
               onClick={() => openModal("day-pass", "Day Pass")}
-              className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center bg-[#E05A2B] px-5 text-xs font-semibold uppercase tracking-wider text-[#0C0C0E]"
+              className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] px-5 text-xs font-bold uppercase tracking-[0.16em] text-[#0A0A0A]"
             >
               Book Day Pass (₹600)
             </button>
@@ -594,40 +618,46 @@ export function IronDistrictClient() {
       </header>
 
       <main id="top">
-        {/* 2. Full-Bleed Edge-to-Edge Hero */}
-        <section className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden border-b border-[#252529] bg-[#0C0C0E]">
-          {/* Background image framed to showcase racks, chalk bowls & industrial lighting */}
+        {/* 2. Full-Bleed Industrial Steel Hero */}
+        <section className="relative flex min-h-[84dvh] flex-col justify-between overflow-hidden border-b-2 border-[#2E2E33] bg-[#0A0A0A]">
           <img
             src="/images/iron-district.jpg"
             alt="Iron District Lower Parel warehouse floor lined with matte black power racks, calibrated plates, chalk bowls, and industrial overhead lamps"
             className="absolute inset-0 h-full w-full object-cover object-[58%_42%]"
           />
 
-          {/* Directional atmospheric scrims preserving clarity of racks & lights on the right */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0C0C0E]/92 via-[#0C0C0E]/60 to-[#0C0C0E]/18"
+            className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/94 via-[#0A0A0A]/64 to-[#0A0A0A]/22"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0C0C0E] via-[#0C0C0E]/25 to-[#0C0C0E]/40"
+            className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/28 to-[#0A0A0A]/45"
+          />
+          {/* Subtle vertical steel rule on left margin */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 top-0 hidden w-1.5 bg-[#F59E0B] sm:block"
           />
 
           {/* Hero copy */}
           <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-12 pt-16 sm:px-6 sm:pt-20 lg:px-8">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2.5 border border-[#323238] bg-[#0C0C0E]/75 px-3 py-1.5 backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 bg-[#E05A2B]" aria-hidden="true" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E8E5DE]">
-                  Lower Parel, Mumbai · Est. 2019
+              <div className="inline-flex items-center gap-0 rounded-none border-2 border-[#F59E0B] bg-[#0A0A0A]/90">
+                <span className="bg-[#F59E0B] px-2.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#0A0A0A]">
+                  MUM · 400013
+                </span>
+                <span className="px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F4F3EE] sm:text-[11px]">
+                  Lower Parel Warehouse · Est. 2019
                 </span>
               </div>
 
-              <h1 className="mt-6 text-4xl font-bold uppercase leading-[0.98] tracking-tight text-[#F1EFEA] sm:text-6xl lg:text-[64px]">
-                Built for heavy lifting.
+              <h1 className="mt-6 text-4xl font-bold uppercase leading-[0.96] tracking-tight text-[#F4F3EE] sm:text-6xl lg:text-[68px]">
+                Built for{" "}
+                <span className="text-[#F59E0B]">heavy</span> lifting.
               </h1>
 
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#D8D5CD] sm:text-lg">
+              <p className="mt-5 max-w-lg border-l-2 border-[#F59E0B] pl-4 text-base leading-relaxed text-[#D8D5CD] sm:text-lg">
                 A raw powerlifting and strength warehouse with 14 competition
                 racks, calibrated kilo plates, and zero distractions. Chalk is
                 welcome and racks stay open.
@@ -637,14 +667,14 @@ export function IronDistrictClient() {
                 <button
                   type="button"
                   onClick={() => openModal("day-pass", "Day Pass")}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 bg-[#E05A2B] px-7 text-sm font-semibold uppercase tracking-wider text-[#0C0C0E] transition-colors hover:bg-[#EB6B3F]"
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] px-7 text-sm font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:border-[#FBBF24] hover:bg-[#FBBF24]"
                 >
                   <span>Book a Day Pass</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
                   href="#pricing"
-                  className="inline-flex min-h-[50px] items-center justify-center border border-[#47474F] bg-[#0C0C0E]/70 px-7 text-sm font-medium uppercase tracking-wider text-[#F1EFEA] backdrop-blur-xs transition-colors hover:border-[#F1EFEA] hover:bg-[#141418]"
+                  className="inline-flex min-h-[52px] items-center justify-center rounded-none border-2 border-[#F4F3EE]/70 bg-[#0A0A0A]/80 px-7 text-sm font-bold uppercase tracking-[0.14em] text-[#F4F3EE] transition-colors hover:border-[#F59E0B] hover:bg-[#18181A] hover:text-[#F59E0B]"
                 >
                   View Memberships
                 </a>
@@ -652,18 +682,20 @@ export function IronDistrictClient() {
             </div>
           </div>
 
-          {/* Pinned bottom spec bar */}
-          <div className="relative z-10 border-t border-[#252529] bg-[#0C0C0E]/88 backdrop-blur-sm">
-            <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#252529] sm:grid-cols-4">
+          {/* Pinned bottom spec bar — Industrial Steel & Amber Grid */}
+          <div className="relative z-10 border-t-2 border-[#F59E0B] bg-[#111113]/95 backdrop-blur-sm">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#2E2E33] sm:grid-cols-4">
               {HERO_SPECS.map((spec, idx) => (
                 <div
                   key={spec.label}
-                  className={`px-4 py-4 sm:px-6 ${idx < 2 ? "border-b border-[#252529] sm:border-b-0" : ""}`}
+                  className={`px-4 py-4 sm:px-6 ${
+                    idx < 2 ? "border-b border-[#2E2E33] sm:border-b-0" : ""
+                  }`}
                 >
-                  <p className="font-mono text-base font-medium text-[#F1EFEA] sm:text-lg">
+                  <p className="font-mono text-base font-bold text-[#F59E0B] sm:text-lg">
                     {spec.value}
                   </p>
-                  <p className="mt-0.5 text-[11px] uppercase tracking-wider text-[#A8A59E]">
+                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8C6BE]">
                     {spec.label}
                   </p>
                 </div>
@@ -672,18 +704,19 @@ export function IronDistrictClient() {
           </div>
         </section>
 
-        {/* 3. Our Story / Why Serious Lifters Train Here */}
-        <section className="border-b border-[#252529] bg-[#0C0C0E]">
+        {/* 3. Our Story / Concrete Bay Numbers */}
+        <section className="border-b-2 border-[#2E2E33] bg-[#0A0A0A]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
-                <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                  <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                   Our Story
                 </p>
-                <h2 className="mt-3 text-3xl font-bold uppercase leading-[1.06] tracking-tight text-[#F1EFEA] sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-bold uppercase leading-[1.04] tracking-tight text-[#F4F3EE] sm:text-4xl">
                   Built inside an old mill bay so you never wait for steel.
                 </h2>
-                <p className="mt-5 text-sm leading-relaxed text-[#B7B4AD] sm:text-base">
+                <p className="mt-5 text-sm leading-relaxed text-[#C2C0B8] sm:text-base">
                   Iron District started when three lifters got tired of paying
                   Mumbai club fees for two wobbly racks, smooth chrome bars, and
                   rules against magnesium chalk. We leased Shed 4 inside
@@ -691,124 +724,150 @@ export function IronDistrictClient() {
                   racks, stocked calibrated steel kilos, and kept the room
                   simple.
                 </p>
-                <p className="mt-4 text-sm leading-relaxed text-[#9E9B93] sm:text-base">
+                <p className="mt-4 text-sm leading-relaxed text-[#9E9C94] sm:text-base">
                   No loud sales pitches on the floor, no row of twenty
                   treadmills facing TV walls. Just clear aisle spacing, good
                   overhead lighting, reliable music, and lifters who respect the
                   work.
                 </p>
 
-                <div className="mt-8 border-t border-[#252529] pt-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
-                    House Rules
-                  </p>
-                  <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {FLOOR_RULES.map((rule) => (
-                      <li
-                        key={rule}
-                        className="flex items-start gap-2.5 text-sm text-[#D8D5CD]"
-                      >
-                        <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#E05A2B]"
-                          aria-hidden="true"
-                        />
-                        <span>{rule}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="grid grid-cols-1 gap-px border border-[#252529] bg-[#252529] sm:grid-cols-2">
-                  {FLOOR_NUMBERS.map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex flex-col justify-between bg-[#121215] p-6 sm:p-7"
-                    >
-                      <div>
-                        <p className="font-mono text-3xl font-medium text-[#F1EFEA] sm:text-4xl">
-                          {item.value}
-                        </p>
-                        <p className="mt-1 font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
-                          {item.unit}
-                        </p>
-                      </div>
-                      <p className="mt-5 text-sm leading-relaxed text-[#9E9B93]">
-                        {item.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-4 flex flex-col gap-3 border border-[#252529] bg-[#121215] p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-8 flex flex-col gap-3 rounded-none border-2 border-[#2E2E33] bg-[#18181A] p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-[#F1EFEA]">
+                    <p className="text-sm font-bold uppercase tracking-wide text-[#F4F3EE]">
                       Want to feel the knurl before joining?
                     </p>
-                    <p className="mt-0.5 text-xs text-[#9E9B93]">
+                    <p className="mt-0.5 text-xs text-[#B8B6AE]">
                       Walk-through tours run daily. Day passes credit back on monthly plans.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => openModal("tour", "Warehouse Tour")}
-                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center border border-[#323238] bg-[#18181D] px-5 text-xs font-semibold uppercase tracking-wider text-[#F1EFEA] transition-colors hover:border-[#E05A2B] hover:text-[#E05A2B]"
+                    className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#0A0A0A] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#F59E0B] transition-colors hover:bg-[#F59E0B] hover:text-[#0A0A0A]"
                   >
                     Book a Tour
                   </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="grid grid-cols-1 gap-px border-2 border-[#2E2E33] bg-[#2E2E33] sm:grid-cols-2">
+                  {FLOOR_NUMBERS.map((item, idx) => (
+                    <div
+                      key={item.label}
+                      className={`flex flex-col justify-between p-6 sm:p-7 ${
+                        idx === 0 || idx === 3 ? "bg-[#18181A]" : "bg-[#111113]"
+                      }`}
+                    >
+                      <div>
+                        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#7F7E78]">
+                          SPEC 0{idx + 1}
+                        </p>
+                        <p className="mt-2 font-mono text-3xl font-bold text-[#F4F3EE] sm:text-4xl">
+                          {item.value}
+                        </p>
+                        <p className="mt-1 inline-block bg-[#F59E0B] px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0A0A0A]">
+                          {item.unit}
+                        </p>
+                      </div>
+                      <p className="mt-5 text-sm leading-relaxed text-[#B8B6AE]">
+                        {item.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 4. The Floor & Equipment Zones */}
-        <section id="facility" className="scroll-mt-16 border-b border-[#252529] bg-[#0F0F12]">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        {/* 3B. High-Contrast Safety Amber Floor Rules Strip */}
+        <section
+          aria-label="Warehouse floor rules"
+          className="border-b-2 border-[#0A0A0A] bg-[#F59E0B] text-[#0A0A0A]"
+        >
+          <div className="h-2 w-full" style={HAZARD_STRIPE_STYLE} aria-hidden="true" />
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+            <div className="flex flex-col gap-3 border-b-2 border-[#0A0A0A] pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0A]">
+                  Floor Protocol · Read Before Lifting
+                </p>
+                <h2 className="mt-1 text-2xl font-bold uppercase tracking-tight text-[#0A0A0A] sm:text-3xl">
+                  Four non-negotiable house rules
+                </h2>
+              </div>
+              <span className="inline-flex w-fit items-center rounded-none border-2 border-[#0A0A0A] bg-[#0A0A0A] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
+                450 Member Cap
+              </span>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {FLOOR_RULES.map((rule, idx) => (
+                <div
+                  key={rule}
+                  className="rounded-none border-2 border-[#0A0A0A] bg-[#F59E0B] p-4"
+                >
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#0A0A0A]">
+                    RULE 0{idx + 1}
+                  </p>
+                  <p className="mt-2 text-sm font-semibold leading-snug text-[#0A0A0A]">
+                    {rule}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="h-2 w-full" style={HAZARD_STRIPE_STYLE} aria-hidden="true" />
+        </section>
+
+        {/* 4. The Floor & Equipment Zones */}
+        <section id="facility" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#111113]">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+            <div className="flex flex-col gap-4 border-b-2 border-[#2E2E33] pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                  <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                   The Floor
                 </p>
-                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
                   Four zones, zero filler
                 </h2>
               </div>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#9E9B93]">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#A8A69E]">
                 Inspected weekly · Maintained in-house
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
               {FLOOR_ZONES.map((zone) => (
                 <div
                   key={zone.index}
-                  className="flex flex-col justify-between border border-[#252529] bg-[#121215] p-6 sm:p-7"
+                  className="flex flex-col justify-between rounded-none border-2 border-[#2E2E33] border-t-4 border-t-[#F59E0B] bg-[#18181A] p-6 sm:p-7"
                 >
                   <div>
-                    <div className="flex items-center justify-between border-b border-[#252529] pb-4">
-                      <span className="font-mono text-xs text-[#E05A2B]">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#2E2E33] pb-4">
+                      <span className="inline-flex bg-[#F59E0B] px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0A0A0A]">
                         ZONE {zone.index}
                       </span>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#9E9B93]">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C2C0B8]">
                         {zone.capacity}
                       </span>
                     </div>
-                    <h3 className="mt-5 text-xl font-bold text-[#F1EFEA]">
+                    <h3 className="mt-5 text-xl font-bold uppercase tracking-tight text-[#F4F3EE]">
                       {zone.name}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A8A59E]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#B8B6AE]">
                       {zone.summary}
                     </p>
                     <ul className="mt-5 space-y-2.5">
                       {zone.specs.map((spec) => (
                         <li
                           key={spec}
-                          className="flex items-start gap-2.5 text-sm text-[#D8D5CD]"
+                          className="flex items-start gap-2.5 text-sm text-[#E6E4DD]"
                         >
                           <Check
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#E05A2B]"
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]"
                             aria-hidden="true"
                           />
                           <span>{spec}</span>
@@ -821,29 +880,29 @@ export function IronDistrictClient() {
             </div>
 
             {/* Hardware Spec Ledger */}
-            <div className="mt-8 border border-[#252529] bg-[#121215]">
-              <div className="hidden grid-cols-12 border-b border-[#252529] bg-[#17171B] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-[#9E9B93] md:grid">
+            <div className="mt-10 rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A]">
+              <div className="hidden grid-cols-12 border-b-2 border-[#F59E0B] bg-[#18181A] px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#F59E0B] md:grid">
                 <span className="col-span-3">Station</span>
                 <span className="col-span-4">Hardware Specification</span>
                 <span className="col-span-2">Stock</span>
                 <span className="col-span-3">Floor Note</span>
               </div>
-              <div className="divide-y divide-[#252529]">
+              <div className="divide-y divide-[#2E2E33]">
                 {EQUIPMENT_LEDGER.map((item) => (
                   <div
                     key={item.station}
-                    className="grid grid-cols-1 gap-1.5 px-4 py-4 sm:px-5 md:grid-cols-12 md:items-center md:gap-4"
+                    className="grid grid-cols-1 gap-1.5 px-4 py-4 transition-colors hover:bg-[#141416] sm:px-5 md:grid-cols-12 md:items-center md:gap-4"
                   >
-                    <p className="text-sm font-semibold text-[#F1EFEA] md:col-span-3">
+                    <p className="text-sm font-bold uppercase tracking-wide text-[#F4F3EE] md:col-span-3">
                       {item.station}
                     </p>
-                    <p className="text-sm text-[#B7B4AD] md:col-span-4">
+                    <p className="text-sm text-[#C2C0B8] md:col-span-4">
                       {item.detail}
                     </p>
-                    <p className="font-mono text-sm text-[#E05A2B] md:col-span-2">
+                    <p className="font-mono text-sm font-bold text-[#F59E0B] md:col-span-2">
                       {item.qty}
                     </p>
-                    <p className="text-xs text-[#9E9B93] md:col-span-3">
+                    <p className="font-mono text-xs text-[#9E9C94] md:col-span-3">
                       {item.note}
                     </p>
                   </div>
@@ -854,24 +913,25 @@ export function IronDistrictClient() {
         </section>
 
         {/* 5. Training Blocks & Open Gym Hours */}
-        <section id="programs" className="scroll-mt-16 border-b border-[#252529] bg-[#0C0C0E]">
+        <section id="programs" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#0A0A0A]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                  <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                   Training Tracks
                 </p>
-                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
                   Programs &amp; open gym hours
                 </h2>
               </div>
-              <p className="max-w-md text-sm text-[#9E9B93]">
+              <p className="max-w-md text-sm text-[#A8A69E]">
                 Follow one of our coached weekly blocks or bring your own sheet
                 for unrestricted open lifting.
               </p>
             </div>
 
-            {/* Tabs */}
+            {/* Sharp Brutalist Tabs */}
             <div
               role="tablist"
               aria-label="Training block selector"
@@ -885,10 +945,10 @@ export function IronDistrictClient() {
                   aria-selected={activeBlock === block.id}
                   aria-controls={`panel-${block.id}`}
                   onClick={() => setActiveBlock(block.id)}
-                  className={`min-h-[46px] shrink-0 border px-5 font-mono text-xs uppercase tracking-wider transition-colors ${
+                  className={`min-h-[48px] shrink-0 rounded-none border-2 px-5 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors ${
                     activeBlock === block.id
-                      ? "border-[#E05A2B] bg-[#E05A2B] text-[#0C0C0E]"
-                      : "border-[#252529] bg-[#121215] text-[#A8A59E] hover:border-[#47474F] hover:text-[#F1EFEA]"
+                      ? "border-[#F59E0B] bg-[#F59E0B] text-[#0A0A0A]"
+                      : "border-[#2E2E33] bg-[#18181A] text-[#C2C0B8] hover:border-[#F59E0B] hover:text-[#F4F3EE]"
                   }`}
                 >
                   {block.label}
@@ -900,50 +960,50 @@ export function IronDistrictClient() {
             <div
               id={`panel-${currentBlock.id}`}
               role="tabpanel"
-              className="mt-4 grid grid-cols-1 border border-[#252529] bg-[#121215] lg:grid-cols-12"
+              className="mt-4 grid grid-cols-1 rounded-none border-2 border-[#F59E0B] bg-[#111113] lg:grid-cols-12"
             >
-              <div className="flex flex-col justify-between border-b border-[#252529] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
+              <div className="flex flex-col justify-between border-b-2 border-[#2E2E33] bg-[#18181A] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r-2">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                  <span className="inline-block bg-[#F59E0B] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#0A0A0A]">
                     {currentBlock.label}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-bold text-[#F1EFEA]">
+                  </span>
+                  <h3 className="mt-3 text-2xl font-bold uppercase tracking-tight text-[#F4F3EE]">
                     {currentBlock.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#B7B4AD]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#C2C0B8]">
                     {currentBlock.summary}
                   </p>
 
-                  <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-[#252529] pt-5 sm:grid-cols-2">
+                  <dl className="mt-6 grid grid-cols-1 gap-4 border-t-2 border-[#2E2E33] pt-5 sm:grid-cols-2">
                     <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9E9B93]">
+                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                         Ideal level
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-[#F1EFEA]">
+                      <dd className="mt-1 text-sm font-semibold text-[#F4F3EE]">
                         {currentBlock.level}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9E9B93]">
+                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                         Duration
                       </dt>
-                      <dd className="mt-1 font-mono text-sm text-[#F1EFEA]">
+                      <dd className="mt-1 font-mono text-sm font-bold text-[#F4F3EE]">
                         {currentBlock.duration}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9E9B93]">
+                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                         Frequency
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-[#F1EFEA]">
+                      <dd className="mt-1 text-sm font-semibold text-[#F4F3EE]">
                         {currentBlock.frequency}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-[#9E9B93]">
+                      <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                         Primary focus
                       </dt>
-                      <dd className="mt-1 text-sm font-medium text-[#F1EFEA]">
+                      <dd className="mt-1 text-sm font-semibold text-[#F4F3EE]">
                         {currentBlock.focus}
                       </dd>
                     </div>
@@ -959,27 +1019,27 @@ export function IronDistrictClient() {
                       `Interested in the ${currentBlock.label} block.`
                     )
                   }
-                  className="mt-8 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#E05A2B] px-5 text-xs font-semibold uppercase tracking-wider text-[#0C0C0E] transition-colors hover:bg-[#EB6B3F] sm:w-auto"
+                  className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:border-[#FBBF24] hover:bg-[#FBBF24] sm:w-auto"
                 >
                   <span>Ask about {currentBlock.label}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="divide-y divide-[#252529] lg:col-span-7">
+              <div className="divide-y divide-[#2E2E33] lg:col-span-7">
                 {currentBlock.week.map((row) => (
                   <div
                     key={row.day}
-                    className="grid grid-cols-1 gap-2 px-6 py-5 sm:grid-cols-12 sm:items-center sm:px-8"
+                    className="grid grid-cols-1 gap-2 px-6 py-5 transition-colors hover:bg-[#18181A] sm:grid-cols-12 sm:items-center sm:px-8"
                   >
-                    <p className="font-mono text-xs uppercase tracking-wider text-[#E05A2B] sm:col-span-3">
+                    <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B] sm:col-span-3">
                       {row.day}
                     </p>
                     <div className="sm:col-span-9">
-                      <p className="text-base font-semibold text-[#F1EFEA]">
+                      <p className="text-base font-bold uppercase tracking-tight text-[#F4F3EE]">
                         {row.session}
                       </p>
-                      <p className="mt-1 text-sm text-[#9E9B93]">{row.detail}</p>
+                      <p className="mt-1 text-sm text-[#B8B6AE]">{row.detail}</p>
                     </div>
                   </div>
                 ))}
@@ -989,66 +1049,65 @@ export function IronDistrictClient() {
         </section>
 
         {/* 6. Coaches */}
-        <section id="coaches" className="scroll-mt-16 border-b border-[#252529] bg-[#0F0F12]">
+        <section id="coaches" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#18181A]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 border-b-2 border-[#2E2E33] pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                  <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                   Coaching Staff
                 </p>
-                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
                   People who actually coach the lifts
                 </h2>
               </div>
-              <p className="text-sm text-[#9E9B93]">
+              <p className="text-sm text-[#B8B6AE]">
                 Available for 1-on-1 blocks, form checks &amp; meet handling.
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
               {COACHES.map((coach) => (
                 <div
                   key={coach.name}
-                  className="flex flex-col justify-between border border-[#252529] bg-[#121215] p-6 sm:p-7"
+                  className="flex flex-col justify-between rounded-none border-2 border-[#2E2E33] bg-[#111113] p-6 sm:p-7"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-4 border-b border-[#252529] pb-5">
-                      <div className="flex items-center gap-3.5">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#323238] bg-[#1A1A1F] font-mono text-sm font-medium text-[#E05A2B]">
-                          {coach.initials}
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-bold text-[#F1EFEA]">
-                            {coach.name}
-                          </h3>
-                          <p className="text-xs uppercase tracking-wider text-[#9E9B93]">
-                            {coach.role}
-                          </p>
-                        </div>
+                    <div className="flex items-center gap-3.5 border-b border-[#2E2E33] pb-5">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] font-mono text-sm font-bold text-[#0A0A0A]">
+                        {coach.initials}
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold uppercase tracking-tight text-[#F4F3EE]">
+                          {coach.name}
+                        </h3>
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B8B6AE]">
+                          {coach.role}
+                        </p>
                       </div>
                     </div>
 
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-[#E05A2B]">
+                    <p className="mt-4 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#F59E0B]">
                       {coach.credentials}
                     </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#B7B4AD]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#C2C0B8]">
                       {coach.background}
                     </p>
 
-                    <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[#252529] pt-4 text-xs">
+                    <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[#2E2E33] pt-4 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="uppercase tracking-wider text-[#9E9B93]">
+                        <span className="font-mono uppercase tracking-[0.14em] text-[#9E9C94]">
                           Focus
                         </span>
-                        <span className="text-right font-medium text-[#F1EFEA]">
+                        <span className="text-right font-semibold text-[#F4F3EE]">
                           {coach.focus}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="uppercase tracking-wider text-[#9E9B93]">
+                        <span className="font-mono uppercase tracking-[0.14em] text-[#9E9C94]">
                           Benchmark
                         </span>
-                        <span className="font-mono text-[#E05A2B]">
+                        <span className="bg-[#0A0A0A] px-2 py-0.5 font-mono font-bold text-[#F59E0B]">
                           {coach.experience}
                         </span>
                       </div>
@@ -1064,7 +1123,7 @@ export function IronDistrictClient() {
                         `Requesting coaching consult with ${coach.name}.`
                       )
                     }
-                    className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#323238] bg-[#18181D] px-4 text-xs font-semibold uppercase tracking-wider text-[#F1EFEA] transition-colors hover:border-[#E05A2B] hover:bg-[#E05A2B] hover:text-[#0C0C0E]"
+                    className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-none border-2 border-[#3A3A40] bg-[#0A0A0A] px-4 text-xs font-bold uppercase tracking-[0.14em] text-[#F4F3EE] transition-colors hover:border-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#0A0A0A]"
                   >
                     <span>Train with {coach.firstName}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1076,47 +1135,48 @@ export function IronDistrictClient() {
         </section>
 
         {/* 7. Member Results & Reviews */}
-        <section id="results" className="scroll-mt-16 border-b border-[#252529] bg-[#0C0C0E]">
+        <section id="results" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#0A0A0A]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                  <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                   Member Results
                 </p>
-                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
                   Consistent work on the platform
                 </h2>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#7A7872]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8F8D86]">
                 Sample showcase member stories
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
               {MEMBER_STORIES.map((story) => (
                 <article
                   key={story.name}
-                  className="flex flex-col justify-between border border-[#252529] bg-[#121215] p-6 sm:p-7"
+                  className="flex flex-col justify-between rounded-none border-2 border-[#2E2E33] border-l-4 border-l-[#F59E0B] bg-[#111113] p-6 sm:p-7"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 border-b border-[#252529] pb-4">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#9E9B93]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E2E33] pb-4">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#B8B6AE]">
                         {story.metricLabel}
                       </span>
-                      <span className="font-mono text-xs text-[#E05A2B]">
+                      <span className="bg-[#F59E0B]/15 border border-[#F59E0B] px-2 py-0.5 font-mono text-xs font-bold text-[#F59E0B]">
                         {story.before} → {story.after}
                       </span>
                     </div>
-                    <p className="mt-5 text-sm leading-relaxed text-[#D8D5CD]">
+                    <p className="mt-5 text-sm leading-relaxed text-[#E6E4DD]">
                       &ldquo;{story.quote}&rdquo;
                     </p>
                   </div>
 
-                  <div className="mt-6 border-t border-[#252529] pt-4">
-                    <p className="text-sm font-semibold text-[#F1EFEA]">
+                  <div className="mt-6 border-t border-[#2E2E33] pt-4">
+                    <p className="text-sm font-bold uppercase tracking-wide text-[#F4F3EE]">
                       {story.name}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#9E9B93]">
+                    <p className="mt-0.5 font-mono text-[11px] text-[#9E9C94]">
                       {story.profile} · {story.timeline}
                     </p>
                   </div>
@@ -1127,103 +1187,104 @@ export function IronDistrictClient() {
         </section>
 
         {/* 8. Membership Pricing */}
-        <section id="pricing" className="scroll-mt-16 border-b border-[#252529] bg-[#0F0F12]">
+        <section id="pricing" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#111113]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 border-b-2 border-[#2E2E33] pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                  <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                   Transparent Rates
                 </p>
-                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+                <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
                   Membership plans
                 </h2>
               </div>
-              <p className="font-mono text-xs text-[#A8A59E]">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#C2C0B8]">
                 No hidden joining fee · All prices include GST
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {PLANS.map((plan) => (
                 <div
                   key={plan.id}
-                  className={`flex flex-col justify-between border p-6 ${
+                  className={`flex flex-col justify-between rounded-none border-2 ${
                     plan.featured
-                      ? "border-[#E05A2B] bg-[#161312]"
-                      : "border-[#252529] bg-[#121215]"
+                      ? "border-[#F59E0B] bg-[#1B170E]"
+                      : "border-[#2E2E33] bg-[#18181A]"
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-bold uppercase tracking-wider text-[#F1EFEA]">
+                  {plan.featured && (
+                    <div className="bg-[#F59E0B] px-4 py-2 text-center font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#0A0A0A]">
+                      Most Popular · No Lock-In
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <h3 className="text-base font-bold uppercase tracking-[0.14em] text-[#F4F3EE]">
                         {plan.name}
                       </h3>
-                      {plan.featured && (
-                        <span className="bg-[#E05A2B] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#0C0C0E]">
-                          Popular
-                        </span>
-                      )}
+                      <p className={`mt-4 font-mono text-3xl font-bold ${plan.featured ? "text-[#F59E0B]" : "text-[#F4F3EE]"}`}>
+                        {plan.price}
+                      </p>
+                      <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[#A8A69E]">
+                        {plan.period}
+                      </p>
+                      <p className="mt-4 text-sm leading-relaxed text-[#C2C0B8]">
+                        {plan.tagline}
+                      </p>
+
+                      <ul className="mt-5 space-y-2.5 border-t border-[#2E2E33] pt-5">
+                        {plan.inclusions.map((inc) => (
+                          <li
+                            key={inc}
+                            className="flex items-start gap-2.5 text-xs leading-relaxed text-[#E6E4DD]"
+                          >
+                            <Check
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F59E0B]"
+                              aria-hidden="true"
+                            />
+                            <span>{inc}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <p className="mt-4 font-mono text-3xl font-medium text-[#F1EFEA]">
-                      {plan.price}
-                    </p>
-                    <p className="mt-1 font-mono text-xs text-[#9E9B93]">
-                      {plan.period}
-                    </p>
-                    <p className="mt-4 text-sm leading-relaxed text-[#A8A59E]">
-                      {plan.tagline}
-                    </p>
 
-                    <ul className="mt-5 space-y-2.5 border-t border-[#252529] pt-5">
-                      {plan.inclusions.map((inc) => (
-                        <li
-                          key={inc}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed text-[#D8D5CD]"
-                        >
-                          <Check
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E05A2B]"
-                            aria-hidden="true"
-                          />
-                          <span>{inc}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => openModal("day-pass", plan.name)}
+                      className={`mt-7 inline-flex min-h-[48px] w-full items-center justify-center rounded-none border-2 text-xs font-bold uppercase tracking-[0.14em] transition-colors ${
+                        plan.featured
+                          ? "border-[#F59E0B] bg-[#F59E0B] text-[#0A0A0A] hover:border-[#FBBF24] hover:bg-[#FBBF24]"
+                          : "border-[#3A3A40] bg-[#0A0A0A] text-[#F4F3EE] hover:border-[#F59E0B] hover:text-[#F59E0B]"
+                      }`}
+                    >
+                      {plan.ctaLabel}
+                    </button>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openModal("day-pass", plan.name)}
-                    className={`mt-7 inline-flex min-h-[46px] w-full items-center justify-center text-xs font-semibold uppercase tracking-wider transition-colors ${
-                      plan.featured
-                        ? "bg-[#E05A2B] text-[#0C0C0E] hover:bg-[#EB6B3F]"
-                        : "border border-[#323238] bg-[#18181D] text-[#F1EFEA] hover:border-[#F1EFEA]"
-                    }`}
-                  >
-                    {plan.ctaLabel}
-                  </button>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 border border-[#252529] bg-[#121215] p-5 text-xs text-[#A8A59E] sm:grid-cols-3 sm:gap-6">
+            <div className="mt-6 grid grid-cols-1 gap-4 rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] p-5 text-xs text-[#C2C0B8] sm:grid-cols-3 sm:gap-6">
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E05A2B]" aria-hidden="true" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
                 <span>
-                  <strong className="text-[#F1EFEA]">Day pass credit:</strong>{" "}
+                  <strong className="uppercase tracking-wider text-[#F4F3EE]">Day pass credit:</strong>{" "}
                   Your ₹600 trial deducts directly if you join within 7 days.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Droplets className="mt-0.5 h-4 w-4 shrink-0 text-[#E05A2B]" aria-hidden="true" />
+                <Droplets className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
                 <span>
-                  <strong className="text-[#F1EFEA]">Lockers &amp; towels:</strong>{" "}
+                  <strong className="uppercase tracking-wider text-[#F4F3EE]">Lockers &amp; towels:</strong>{" "}
                   Day lockers and towels free; overnight lockers ₹500/mo.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Dumbbell className="mt-0.5 h-4 w-4 shrink-0 text-[#E05A2B]" aria-hidden="true" />
+                <Dumbbell className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
                 <span>
-                  <strong className="text-[#F1EFEA]">1-on-1 coaching:</strong>{" "}
+                  <strong className="uppercase tracking-wider text-[#F4F3EE]">1-on-1 coaching:</strong>{" "}
                   Available separately from ₹1,200/session or monthly blocks.
                 </span>
               </div>
@@ -1232,36 +1293,48 @@ export function IronDistrictClient() {
         </section>
 
         {/* 9. FAQ Accordion */}
-        <section id="faq" className="scroll-mt-16 border-b border-[#252529] bg-[#0C0C0E]">
+        <section id="faq" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#0A0A0A]">
           <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+              <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
               Questions
             </p>
-            <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
               Frequently asked
             </h2>
 
-            <div className="mt-8 divide-y divide-[#252529] border border-[#252529] bg-[#121215]">
+            <div className="mt-8 divide-y-2 divide-[#2E2E33] rounded-none border-2 border-[#2E2E33] bg-[#111113]">
               {FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q}>
+                  <div
+                    key={item.q}
+                    className={isOpen ? "border-l-4 border-l-[#F59E0B] bg-[#18181A]" : ""}
+                  >
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
-                      className="flex min-h-[60px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#F1EFEA] transition-colors hover:bg-[#17171B] sm:px-6 sm:text-base"
+                      className="flex min-h-[62px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[#F4F3EE] transition-colors hover:bg-[#18181A] sm:px-6 sm:text-base"
                     >
                       <span>{item.q}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#E05A2B] transition-transform ${
-                          isOpen ? "rotate-180" : ""
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-none border-2 transition-colors ${
+                          isOpen
+                            ? "border-[#F59E0B] bg-[#F59E0B] text-[#0A0A0A]"
+                            : "border-[#2E2E33] bg-[#0A0A0A] text-[#F59E0B]"
                         }`}
-                        aria-hidden="true"
-                      />
+                      >
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </span>
                     </button>
                     {isOpen && (
-                      <div className="border-t border-[#1D1D22] bg-[#0E0E11] px-5 py-4 text-sm leading-relaxed text-[#A8A59E] sm:px-6">
+                      <div className="border-t border-[#2E2E33] bg-[#0E0E10] px-5 py-4 text-sm leading-relaxed text-[#C2C0B8] sm:px-6">
                         {item.a}
                       </div>
                     )}
@@ -1273,30 +1346,33 @@ export function IronDistrictClient() {
         </section>
 
         {/* 10. Location, Hours, Parking & Contact Strip */}
-        <section id="location" className="scroll-mt-16 border-b border-[#252529] bg-[#0F0F12]">
+        <section id="location" className="scroll-mt-16 border-b-2 border-[#2E2E33] bg-[#18181A]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="flex flex-col justify-between lg:col-span-6">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
+                  <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
+                    <span className="h-2 w-2 bg-[#F59E0B]" aria-hidden="true" />
                     Find the Warehouse
                   </p>
-                  <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F1EFEA] sm:text-4xl">
+                  <h2 className="mt-2 text-3xl font-bold uppercase tracking-tight text-[#F4F3EE] sm:text-4xl">
                     Lower Parel, Mumbai
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A8A59E]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#C2C0B8]">
                     Inside Mathuradas Mill Compound, opposite Kamala Mills gate
                     and a 7-minute walk from Lower Parel Station (Western Line).
                   </p>
 
-                  <div className="mt-8 space-y-5 border-t border-[#252529] pt-6">
+                  <div className="mt-8 space-y-5 border-t-2 border-[#2E2E33] pt-6">
                     <div className="flex items-start gap-3.5">
-                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E05A2B]" aria-hidden="true" />
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#0A0A0A]">
+                        <MapPin className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                      </span>
                       <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F1EFEA]">
+                        <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
                           Address
                         </h3>
-                        <p className="mt-1 text-sm text-[#B7B4AD]">
+                        <p className="mt-1 text-sm text-[#E6E4DD]">
                           Shed 4, Mathuradas Mill Compound, NM Joshi Marg, Lower
                           Parel, Mumbai 400013
                         </p>
@@ -1304,12 +1380,14 @@ export function IronDistrictClient() {
                     </div>
 
                     <div className="flex items-start gap-3.5">
-                      <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#E05A2B]" aria-hidden="true" />
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#0A0A0A]">
+                        <Clock className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                      </span>
                       <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F1EFEA]">
+                        <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
                           Opening Hours
                         </h3>
-                        <p className="mt-1 font-mono text-xs leading-relaxed text-[#B7B4AD]">
+                        <p className="mt-1 font-mono text-xs leading-relaxed text-[#E6E4DD]">
                           Mon – Sat: 05:00 AM — 11:00 PM
                           <br />
                           Sunday: 07:00 AM — 08:00 PM
@@ -1318,12 +1396,14 @@ export function IronDistrictClient() {
                     </div>
 
                     <div className="flex items-start gap-3.5">
-                      <Car className="mt-0.5 h-5 w-5 shrink-0 text-[#E05A2B]" aria-hidden="true" />
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#0A0A0A]">
+                        <Car className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                      </span>
                       <div>
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-[#F1EFEA]">
+                        <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
                           Parking
                         </h3>
-                        <p className="mt-1 text-sm text-[#B7B4AD]">
+                        <p className="mt-1 text-sm text-[#E6E4DD]">
                           Dedicated bike bays outside Shed 4. Paid car parking
                           inside the mill compound gates.
                         </p>
@@ -1336,7 +1416,7 @@ export function IronDistrictClient() {
                   <button
                     type="button"
                     onClick={() => openModal("day-pass", "Day Pass")}
-                    className="inline-flex min-h-[46px] items-center justify-center bg-[#E05A2B] px-5 text-xs font-semibold uppercase tracking-wider text-[#0C0C0E] hover:bg-[#EB6B3F]"
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0A] hover:border-[#FBBF24] hover:bg-[#FBBF24]"
                   >
                     Book Day Pass
                   </button>
@@ -1349,76 +1429,72 @@ export function IronDistrictClient() {
                         "Requested WhatsApp callback (demo placeholder)."
                       )
                     }
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#323238] bg-[#121215] px-5 text-xs font-semibold uppercase tracking-wider text-[#F1EFEA] hover:border-[#F1EFEA]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-none border-2 border-[#3A3A40] bg-[#0A0A0A] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#F4F3EE] hover:border-[#F59E0B]"
                   >
-                    <MessageSquare className="h-4 w-4 text-[#E05A2B]" aria-hidden="true" />
+                    <MessageSquare className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                     <span>WhatsApp Desk (Demo)</span>
                   </button>
                   <a
                     href="tel:+912240008821"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#323238] bg-[#121215] px-5 text-xs font-semibold uppercase tracking-wider text-[#F1EFEA] hover:border-[#F1EFEA]"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-none border-2 border-[#3A3A40] bg-[#0A0A0A] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#F4F3EE] hover:border-[#F59E0B]"
                   >
-                    <Phone className="h-4 w-4 text-[#E05A2B]" aria-hidden="true" />
+                    <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                     <span>Call (Placeholder)</span>
                   </a>
                 </div>
               </div>
 
-              {/* Minimalist dark address & map card */}
-              <div className="flex flex-col justify-between border border-[#252529] bg-[#121215] p-6 sm:p-8 lg:col-span-6">
-                <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden border border-[#252529] bg-[#0C0C0E] p-5">
-                  {/* Minimal street grid lines */}
+              {/* Minimalist steel grid address & map card */}
+              <div className="flex flex-col justify-between rounded-none border-2 border-[#2E2E33] bg-[#111113] p-6 sm:p-8 lg:col-span-6">
+                <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] p-5">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-25"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(to right, #323238 1px, transparent 1px), linear-gradient(to bottom, #323238 1px, transparent 1px)",
-                      backgroundSize: "44px 44px",
-                    }}
+                    className="pointer-events-none absolute inset-0 opacity-40"
+                    style={STEEL_GRID_STYLE}
                   />
-                  <div className="relative flex items-center justify-between">
-                    <span className="border border-[#323238] bg-[#121215] px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-[#9E9B93]">
+                  <div className="relative flex items-center justify-between gap-2">
+                    <span className="border-2 border-[#2E2E33] bg-[#111113] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#C2C0B8]">
                       19.0022° N, 72.8289° E
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#E05A2B]">
-                      Shed 4
+                    <span className="bg-[#F59E0B] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#0A0A0A]">
+                      Shed 04
                     </span>
                   </div>
 
                   <div className="relative my-8 flex items-center justify-center">
-                    <div className="flex items-center gap-3 border border-[#E05A2B] bg-[#121215]/95 px-4 py-2.5">
-                      <span className="h-2.5 w-2.5 bg-[#E05A2B]" aria-hidden="true" />
+                    <div className="flex items-center gap-3 border-2 border-[#F59E0B] bg-[#0A0A0A]/95 px-4 py-3">
+                      <span className="h-3 w-3 bg-[#F59E0B]" aria-hidden="true" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#F1EFEA]">
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F4F3EE]">
                           Iron District
                         </p>
-                        <p className="font-mono text-[10px] text-[#A8A59E]">
+                        <p className="font-mono text-[10px] text-[#F59E0B]">
                           Mathuradas Mill Compound
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="relative flex flex-wrap justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[#8C8982]">
+                  <div className="relative flex flex-wrap justify-between gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A8A69E]">
                     <span>Lower Parel Stn · 7 min walk</span>
                     <span>Kamala Mills · 2 min walk</span>
                   </div>
                 </div>
+                <div className="h-1.5 w-full" style={HAZARD_STRIPE_STYLE} aria-hidden="true" />
 
-                <div className="mt-5 flex flex-col gap-3 border-t border-[#252529] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-5 flex flex-col gap-3 border-t border-[#2E2E33] pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="font-mono text-xs text-[#F1EFEA]">
+                    <p className="font-mono text-xs font-bold text-[#F4F3EE]">
                       +91 22 4000 8821 (Demo)
                     </p>
-                    <p className="font-mono text-xs text-[#9E9B93]">
+                    <p className="font-mono text-xs text-[#A8A69E]">
                       desk@irondistrict-demo.in
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => openModal("tour", "Warehouse Tour")}
-                    className="inline-flex min-h-[44px] items-center justify-center border border-[#323238] bg-[#18181D] px-5 text-xs font-semibold uppercase tracking-wider text-[#F1EFEA] hover:border-[#E05A2B]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#0A0A0A] px-5 text-xs font-bold uppercase tracking-[0.14em] text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#0A0A0A]"
                   >
                     Schedule Visit
                   </button>
@@ -1429,36 +1505,42 @@ export function IronDistrictClient() {
         </section>
       </main>
 
-      {/* 11. Full 4-Column Dark Footer */}
-      <footer className="bg-[#09090B] pb-20 pt-14 text-sm text-[#9E9B93]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 border-b border-[#1D1D22] pb-12 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 11. Brutalist Industrial Amber & Steel Footer */}
+      <footer className="border-t-4 border-[#F59E0B] bg-[#0A0A0A] pb-20 text-sm text-[#A8A69E]">
+        <div className="h-1.5 w-full opacity-90" style={HAZARD_STRIPE_STYLE} aria-hidden="true" />
+        <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 border-b-2 border-[#2E2E33] pb-12 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="flex items-center gap-3">
-                <span className="h-5 w-1.5 bg-[#E05A2B]" aria-hidden="true" />
-                <span className="text-sm font-bold uppercase tracking-[0.14em] text-[#F1EFEA]">
+                <span
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] font-mono text-xs font-bold text-[#0A0A0A]"
+                  aria-hidden="true"
+                >
+                  ID
+                </span>
+                <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#F4F3EE]">
                   Iron District
                 </span>
               </div>
-              <p className="mt-4 text-xs leading-relaxed text-[#9E9B93]">
+              <p className="mt-4 text-xs leading-relaxed text-[#A8A69E]">
                 Raw powerlifting and strength warehouse in Lower Parel, Mumbai.
                 Calibrated kilos, 14 steel racks, and a capped floor.
               </p>
-              <p className="mt-4 font-mono text-[11px] text-[#7A7872]">
+              <p className="mt-4 inline-block border border-[#2E2E33] bg-[#18181A] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#F59E0B]">
                 Shed 4, Mathuradas Mill Compound
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-[#F1EFEA]">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                 Explore
               </h3>
-              <ul className="mt-4 space-y-2.5 text-xs">
+              <ul className="mt-4 space-y-2.5 text-xs uppercase tracking-wider">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="transition-colors hover:text-[#F1EFEA]"
+                      className="transition-colors hover:text-[#F59E0B]"
                     >
                       {link.label}
                     </a>
@@ -1468,19 +1550,19 @@ export function IronDistrictClient() {
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-[#F1EFEA]">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                 Hours &amp; Desk
               </h3>
-              <ul className="mt-4 space-y-2 font-mono text-xs text-[#9E9B93]">
+              <ul className="mt-4 space-y-2 font-mono text-xs text-[#C2C0B8]">
                 <li>Mon – Sat: 05:00 — 23:00</li>
                 <li>Sun: 07:00 — 20:00</li>
-                <li className="pt-2 text-[#B7B4AD]">+91 22 4000 8821 (Demo)</li>
+                <li className="pt-2 text-[#F4F3EE]">+91 22 4000 8821 (Demo)</li>
                 <li>desk@irondistrict-demo.in</li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-[#F1EFEA]">
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
                 Start Lifting
               </h3>
               <ul className="mt-4 space-y-2.5 text-xs">
@@ -1488,7 +1570,7 @@ export function IronDistrictClient() {
                   <button
                     type="button"
                     onClick={() => openModal("day-pass", "Day Pass")}
-                    className="transition-colors hover:text-[#E05A2B]"
+                    className="uppercase tracking-wider transition-colors hover:text-[#F59E0B]"
                   >
                     Book a Day Pass (₹600)
                   </button>
@@ -1497,7 +1579,7 @@ export function IronDistrictClient() {
                   <button
                     type="button"
                     onClick={() => openModal("tour", "Warehouse Tour")}
-                    className="transition-colors hover:text-[#E05A2B]"
+                    className="uppercase tracking-wider transition-colors hover:text-[#F59E0B]"
                   >
                     Schedule a Warehouse Tour
                   </button>
@@ -1512,7 +1594,7 @@ export function IronDistrictClient() {
                         "Interested in personal coaching."
                       )
                     }
-                    className="transition-colors hover:text-[#E05A2B]"
+                    className="uppercase tracking-wider transition-colors hover:text-[#F59E0B]"
                   >
                     Meet the Coaching Staff
                   </button>
@@ -1521,9 +1603,11 @@ export function IronDistrictClient() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-2 text-[11px] text-[#7A7872] sm:flex-row sm:items-center sm:justify-between sm:pr-44">
+          <div className="mt-8 flex flex-col gap-2 text-[11px] text-[#8F8D86] sm:flex-row sm:items-center sm:justify-between sm:pr-44">
             <p>© 2026 Iron District Warehouse · Showcase demo site.</p>
-            <p className="font-mono">Lower Parel · Mumbai 400013</p>
+            <p className="font-mono uppercase tracking-[0.14em] text-[#F59E0B]">
+              Lower Parel · Mumbai 400013
+            </p>
           </div>
         </div>
       </footer>
@@ -1531,30 +1615,30 @@ export function IronDistrictClient() {
       {/* Day Pass / Tour Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090B]/88 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="iron-modal-title"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="max-h-[90dvh] w-full max-w-md overflow-y-auto border border-[#323238] bg-[#121215] p-5 sm:p-6"
+            className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-none border-2 border-[#F59E0B] bg-[#111113] p-5 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#252529] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b-2 border-[#2E2E33] pb-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-[#E05A2B]">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
                   Iron District · Lower Parel
                 </p>
                 <h2
                   id="iron-modal-title"
-                  className="mt-1 text-lg font-bold text-[#F1EFEA]"
+                  className="mt-1 text-lg font-bold uppercase tracking-tight text-[#F4F3EE]"
                 >
                   {bookingType === "day-pass"
                     ? "Book a Day Pass"
                     : "Schedule a Tour"}
                 </h2>
-                <p className="mt-0.5 font-mono text-[11px] text-[#9E9B93]">
+                <p className="mt-0.5 font-mono text-[11px] text-[#A8A69E]">
                   Selected: {selectedPlan}
                 </p>
               </div>
@@ -1562,7 +1646,7 @@ export function IronDistrictClient() {
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label="Close modal"
-                className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#252529] text-[#9E9B93] hover:border-[#F1EFEA] hover:text-[#F1EFEA]"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border-2 border-[#2E2E33] bg-[#18181A] text-[#C2C0B8] hover:border-[#F59E0B] hover:text-[#F59E0B]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -1570,26 +1654,26 @@ export function IronDistrictClient() {
 
             {confirmed ? (
               <div className="py-6">
-                <div className="flex h-10 w-10 items-center justify-center bg-[#E05A2B] text-[#0C0C0E]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-none bg-[#F59E0B] text-[#0A0A0A]">
                   <Check className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-[#F1EFEA]">
+                <h3 className="mt-4 text-lg font-bold uppercase tracking-tight text-[#F4F3EE]">
                   Booking saved (demo)
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A8A59E]">
-                  Request logged for <span className="text-[#F1EFEA]">{name}</span>{" "}
+                <p className="mt-2 text-sm leading-relaxed text-[#C2C0B8]">
+                  Request logged for <span className="font-semibold text-[#F4F3EE]">{name}</span>{" "}
                   — {selectedPlan} on {date} at {slot}. This is a showcase demo,
                   no payment has been charged.
                 </p>
                 {notes && (
-                  <p className="mt-2 font-mono text-xs text-[#9E9B93]">
+                  <p className="mt-2 font-mono text-xs text-[#F59E0B]">
                     Note: {notes}
                   </p>
                 )}
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center bg-[#E05A2B] text-sm font-semibold text-[#0C0C0E]"
+                  className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] text-sm font-bold uppercase tracking-[0.14em] text-[#0A0A0A]"
                 >
                   Done
                 </button>
@@ -1600,10 +1684,10 @@ export function IronDistrictClient() {
                   <button
                     type="button"
                     onClick={() => setBookingType("day-pass")}
-                    className={`min-h-[46px] border text-xs font-semibold uppercase tracking-wider ${
+                    className={`min-h-[46px] rounded-none border-2 text-xs font-bold uppercase tracking-[0.14em] ${
                       bookingType === "day-pass"
-                        ? "border-[#E05A2B] bg-[#E05A2B] text-[#0C0C0E]"
-                        : "border-[#252529] bg-[#0C0C0E] text-[#9E9B93]"
+                        ? "border-[#F59E0B] bg-[#F59E0B] text-[#0A0A0A]"
+                        : "border-[#2E2E33] bg-[#0A0A0A] text-[#A8A69E]"
                     }`}
                   >
                     Day Pass
@@ -1611,10 +1695,10 @@ export function IronDistrictClient() {
                   <button
                     type="button"
                     onClick={() => setBookingType("tour")}
-                    className={`min-h-[46px] border text-xs font-semibold uppercase tracking-wider ${
+                    className={`min-h-[46px] rounded-none border-2 text-xs font-bold uppercase tracking-[0.14em] ${
                       bookingType === "tour"
-                        ? "border-[#E05A2B] bg-[#E05A2B] text-[#0C0C0E]"
-                        : "border-[#252529] bg-[#0C0C0E] text-[#9E9B93]"
+                        ? "border-[#F59E0B] bg-[#F59E0B] text-[#0A0A0A]"
+                        : "border-[#2E2E33] bg-[#0A0A0A] text-[#A8A69E]"
                     }`}
                   >
                     Gym Tour
@@ -1624,7 +1708,7 @@ export function IronDistrictClient() {
                 <div>
                   <label
                     htmlFor="iron-name"
-                    className="mb-1.5 block text-xs uppercase tracking-wider text-[#9E9B93]"
+                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2C0B8]"
                   >
                     Full name
                   </label>
@@ -1635,14 +1719,14 @@ export function IronDistrictClient() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Siddharth Deshmukh"
-                    className="min-h-[48px] w-full border border-[#252529] bg-[#0C0C0E] px-3.5 text-base text-[#F1EFEA] placeholder:text-[#5B5B61] focus:border-[#E05A2B] focus:outline-none"
+                    className="min-h-[48px] w-full rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] px-3.5 text-base text-[#F4F3EE] placeholder:text-[#5E5E63] focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="iron-phone"
-                    className="mb-1.5 block text-xs uppercase tracking-wider text-[#9E9B93]"
+                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2C0B8]"
                   >
                     Phone number
                   </label>
@@ -1653,7 +1737,7 @@ export function IronDistrictClient() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98201 00412"
-                    className="min-h-[48px] w-full border border-[#252529] bg-[#0C0C0E] px-3.5 text-base text-[#F1EFEA] placeholder:text-[#5B5B61] focus:border-[#E05A2B] focus:outline-none"
+                    className="min-h-[48px] w-full rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] px-3.5 text-base text-[#F4F3EE] placeholder:text-[#5E5E63] focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
 
@@ -1661,7 +1745,7 @@ export function IronDistrictClient() {
                   <div>
                     <label
                       htmlFor="iron-date"
-                      className="mb-1.5 block text-xs uppercase tracking-wider text-[#9E9B93]"
+                      className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2C0B8]"
                     >
                       Date
                     </label>
@@ -1670,13 +1754,13 @@ export function IronDistrictClient() {
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="min-h-[48px] w-full border border-[#252529] bg-[#0C0C0E] px-3 text-base text-[#F1EFEA] focus:border-[#E05A2B] focus:outline-none"
+                      className="min-h-[48px] w-full rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] px-3 text-base text-[#F4F3EE] focus:border-[#F59E0B] focus:outline-none"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="iron-slot"
-                      className="mb-1.5 block text-xs uppercase tracking-wider text-[#9E9B93]"
+                      className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2C0B8]"
                     >
                       Time slot
                     </label>
@@ -1684,7 +1768,7 @@ export function IronDistrictClient() {
                       id="iron-slot"
                       value={slot}
                       onChange={(e) => setSlot(e.target.value)}
-                      className="min-h-[48px] w-full border border-[#252529] bg-[#0C0C0E] px-3 text-base text-[#F1EFEA] focus:border-[#E05A2B] focus:outline-none"
+                      className="min-h-[48px] w-full rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] px-3 text-base text-[#F4F3EE] focus:border-[#F59E0B] focus:outline-none"
                     >
                       {TIME_SLOTS.map((s) => (
                         <option key={s} value={s}>
@@ -1698,7 +1782,7 @@ export function IronDistrictClient() {
                 <div>
                   <label
                     htmlFor="iron-notes"
-                    className="mb-1.5 block text-xs uppercase tracking-wider text-[#9E9B93]"
+                    className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#C2C0B8]"
                   >
                     Goal or note (optional)
                   </label>
@@ -1708,15 +1792,15 @@ export function IronDistrictClient() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Powerlifting block, beginner tour, etc."
-                    className="min-h-[48px] w-full border border-[#252529] bg-[#0C0C0E] px-3.5 text-base text-[#F1EFEA] placeholder:text-[#5B5B61] focus:border-[#E05A2B] focus:outline-none"
+                    className="min-h-[48px] w-full rounded-none border-2 border-[#2E2E33] bg-[#0A0A0A] px-3.5 text-base text-[#F4F3EE] placeholder:text-[#5E5E63] focus:border-[#F59E0B] focus:outline-none"
                   />
                 </div>
 
-                {error && <p className="text-xs text-[#E05A2B]">{error}</p>}
+                {error && <p className="font-mono text-xs font-bold text-[#F59E0B]">{error}</p>}
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#E05A2B] text-sm font-semibold uppercase tracking-wider text-[#0C0C0E] transition-colors hover:bg-[#EB6B3F]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center rounded-none border-2 border-[#F59E0B] bg-[#F59E0B] text-sm font-bold uppercase tracking-[0.14em] text-[#0A0A0A] transition-colors hover:border-[#FBBF24] hover:bg-[#FBBF24]"
                 >
                   Confirm {bookingType === "day-pass" ? "Day Pass" : "Tour"}
                 </button>
