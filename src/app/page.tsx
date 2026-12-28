@@ -16,30 +16,31 @@ export default function HomePage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
               <div className="lg:col-span-8">
                 <p className="font-mono text-xs uppercase tracking-widest text-[#E05A2B]">
-                  Forge Gym Web
+                  Forge Gym Web · January Season Edition
                 </p>
-                <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-tight text-[#F2F1EC] sm:text-5xl lg:text-6xl">
-                  Dark, fast websites built for gyms.
+                <h1 className="mt-4 text-4xl font-semibold leading-[1.04] tracking-tight text-[#F2F1EC] sm:text-5xl lg:text-6xl">
+                  January fills the gyms that look ready before New Year&apos;s Day.
                 </h1>
               </div>
 
               <div className="lg:col-span-4">
                 <p className="text-base leading-relaxed text-[#9CA0AA]">
-                  Four complete gym website concepts covering powerlifting,
-                  conditioning, personal training, and recovery clubs.
+                  Most gym owners lose January sign-ups to slow replies, buried pricing,
+                  and dead Instagram links. Here are four dark, straight-talking gym
+                  websites built to turn clicks into paid memberships and trial walk-ins.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
                     href="#websites"
                     className="inline-flex min-h-[48px] items-center justify-center bg-[#E05A2B] px-6 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#EB6B3F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E05A2B]"
                   >
-                    View websites
+                    See all 4 gyms
                   </a>
                   <a
                     href="#contact"
                     className="inline-flex min-h-[48px] items-center justify-center border border-[#26262B] bg-[#121215] px-6 text-sm font-medium text-[#F2F1EC] transition-colors hover:border-[#9CA0AA] hover:bg-[#18181C]"
                   >
-                    Start a project
+                    Book January slot
                   </a>
                 </div>
               </div>
@@ -62,26 +63,26 @@ export default function HomePage() {
               <div className="grid grid-cols-1 divide-y divide-[#26262B] border-t border-[#26262B] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 <div className="px-5 py-4 sm:px-6">
                   <p className="font-mono text-sm font-medium text-[#F2F1EC]">
-                    4 Live Sites
+                    4 Complete Gym Sites
                   </p>
                   <p className="mt-0.5 text-xs text-[#9CA0AA]">
-                    Interactive concepts you can click through
+                    Strength, HIIT boxing, private coaching, and recovery
                   </p>
                 </div>
                 <div className="px-5 py-4 sm:px-6">
                   <p className="font-mono text-sm font-medium text-[#F2F1EC]">
-                    Mobile Ready
+                    Ready for the Rush
                   </p>
                   <p className="mt-0.5 text-xs text-[#9CA0AA]">
-                    Built for 360px phones up to desktop monitors
+                    Clear prices, instant timetables, and one-tap trial forms
                   </p>
                 </div>
                 <div className="px-5 py-4 sm:px-6">
                   <p className="font-mono text-sm font-medium text-[#F2F1EC]">
-                    Built for Leads
+                    7-Day Launch Window
                   </p>
                   <p className="mt-0.5 text-xs text-[#9CA0AA]">
-                    Day passes, trial forms, and clear pricing
+                    Built fast for phones before January enquiries peak
                   </p>
                 </div>
               </div>
