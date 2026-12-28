@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { assetPath } from "@/lib/asset";
 import {
   Menu,
   X,
@@ -519,7 +520,7 @@ export function PulseConditioningClient() {
         {/* 2. Full-Bleed Night Fight Club & Turf Hero */}
         <section className="relative flex min-h-[84dvh] flex-col justify-between overflow-hidden border-b border-[#1E293B] bg-[#05070B]">
           <img
-            src="/images/pulse-conditioning.jpg"
+            src={assetPath("/images/pulse-conditioning.jpg")}
             alt="Pulse Conditioning concrete studio with black heavy boxing bags hanging along the left beam and a weighted prowler sled on the 25m turf lane"
             className="absolute inset-0 h-full w-full object-cover object-[50%_46%]"
           />

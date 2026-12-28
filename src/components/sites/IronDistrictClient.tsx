@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { assetPath } from "@/lib/asset";
 import {
   Menu,
   X,
@@ -621,7 +622,7 @@ export function IronDistrictClient() {
         {/* 2. Full-Bleed Industrial Steel Hero */}
         <section className="relative flex min-h-[84dvh] flex-col justify-between overflow-hidden border-b-2 border-[#2E2E33] bg-[#0A0A0A]">
           <img
-            src="/images/iron-district.jpg"
+            src={assetPath("/images/iron-district.jpg")}
             alt="Iron District Lower Parel warehouse floor lined with matte black power racks, calibrated plates, chalk bowls, and industrial overhead lamps"
             className="absolute inset-0 h-full w-full object-cover object-[58%_42%]"
           />

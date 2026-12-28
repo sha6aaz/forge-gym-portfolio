@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/asset";
+
 export type GymThemeKey = "iron" | "pulse" | "apex" | "stillness";
 
 export interface GymChapterStat {
@@ -61,7 +63,7 @@ export const GYM_SITES: GymShowcase[] = [
     focus: "Powerlifting & Raw Strength",
     summary:
       "Warehouse strength gym site with calibrated rack specs, clear pass pricing, and a day pass booking modal.",
-    image: "/images/iron-district.jpg",
+    image: assetPath("/images/iron-district.jpg"),
     imageAlt: "Iron District powerlifting floor with racks and barbell plates",
     imagePosition: "object-[center_22%]",
     accent: "#F59E0B",
@@ -107,7 +109,7 @@ export const GYM_SITES: GymShowcase[] = [
     focus: "Boxing, HIIT & Turf",
     summary:
       "High-tempo studio website with filterable weekly class schedules, live spot counts, and instant reservations.",
-    image: "/images/pulse-conditioning.jpg",
+    image: assetPath("/images/pulse-conditioning.jpg"),
     imageAlt: "Pulse Conditioning boxing bags and dark turf training floor",
     imagePosition: "object-[38%_20%]",
     accent: "#DC2626",
@@ -153,7 +155,7 @@ export const GYM_SITES: GymShowcase[] = [
     focus: "1-on-1 Coaching Studio",
     summary:
       "Appointment-led personal training site featuring structured coaching blocks, trainer profiles, and assessment booking.",
-    image: "/images/apex-personal.jpg",
+    image: assetPath("/images/apex-personal.jpg"),
     imageAlt: "Apex Private Training quiet strength bay with dumbbells and bench",
     imagePosition: "object-[center_18%]",
     accent: "#A88346",
@@ -199,7 +201,7 @@ export const GYM_SITES: GymShowcase[] = [
     focus: "Gym, Sauna & Cold Plunge",
     summary:
       "Strength and contrast-therapy club site with temperature protocols, billing cycle toggle, and session slot booking.",
-    image: "/images/nordic-recovery.jpg",
+    image: assetPath("/images/nordic-recovery.jpg"),
     imageAlt: "Stillness Athletic dark timber sauna and cold plunge recovery space",
     imagePosition: "object-center",
     accent: "#2DD4BF",

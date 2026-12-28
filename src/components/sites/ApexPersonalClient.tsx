@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { assetPath } from "@/lib/asset";
 import {
   ArrowRight,
   Check,
@@ -736,7 +737,7 @@ export function ApexPersonalClient() {
         {/* 2. Full-Bleed Espresso Hero */}
         <section className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden border-b border-[#342E28]! bg-[#171411]">
           <img
-            src="/images/apex-personal.jpg"
+            src={assetPath("/images/apex-personal.jpg")}
             alt="Apex Private Training studio bay with matte black dumbbells, inclined leather bench, cable stack, and natural window light"
             className="absolute inset-0 h-full w-full object-cover object-[58%_50%]"
           />

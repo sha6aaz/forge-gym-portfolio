@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { assetPath } from "@/lib/asset";
 import {
   ArrowRight,
   Check,
@@ -673,7 +674,7 @@ export function NordicRecoveryClient() {
         {/* 2. Full-Bleed Nordic Thermal Hero */}
         <section className="relative flex min-h-[82dvh] flex-col justify-between overflow-hidden border-b border-[#1F3A3A]!">
           <img
-            src="/images/nordic-recovery.jpg"
+            src={assetPath("/images/nordic-recovery.jpg")}
             alt="Stillness Athletic dark red cedar dry sauna and matte black basalt cold-plunge tub with rising steam"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />

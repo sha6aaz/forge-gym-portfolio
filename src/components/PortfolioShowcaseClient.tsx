@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import { assetPath } from "@/lib/asset";
 import {
   ArrowUpRight,
   CalendarClock,
@@ -1054,7 +1055,7 @@ export function BeforeAfterToggle() {
                   <div className="mt-4 overflow-hidden rounded-xl border border-[#2C2C34] bg-[#0A0A0C]">
                     <div className="relative h-32 w-full overflow-hidden">
                       <img
-                        src="/images/pulse-conditioning.jpg"
+                        src={assetPath("/images/pulse-conditioning.jpg")}
                         alt="Clear gym floor photography inside mobile site preview"
                         className="h-full w-full object-cover object-[38%_20%]"
                       />
